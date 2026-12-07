@@ -1,0 +1,29 @@
+C:\Users\livan\Documents\ops_SN\private_data\NAV_AKITO20261203_temp.xlsb
+contains private and confidential data so you need to mask the values before analysing the file.
+Actual values in this file should not go to claude servers. 
+
+Objective of this project:
+Replicate the nav calculation process thats in the excel private file (details below)
+as database tables in the ops confo gcp project. 
+
+Before that we need to analyse and document how the nav is being calculated in the excel file 
+what the datasources are
+what calculations are performed
+The structure 
+
+Notes from meeting with xc (components of nav):
+1. Cash Pos, Ccy +/-
+2. Estimated Lending
+3. Fut Position -> Estimated Margin
+4. CFD-> FIFO -> PB
+   CFD & Fut PL in house
+   PMS Trade File Fifo Aug
+5. Cash Trade +/-
+6. PWD TBC
+
+
+
+
+
+
+

@@ -1,0 +1,71 @@
+# Generic words that may appear in clear in the desensitised extract.
+# Anything not listed here (names, brokers, tickers, account codes, ...) is replaced by a token.
+# One or more words per line, lower case.
+
+# structure / template words
+sheet sheets visible hidden very used rows row cols col column columns cell cells range formulas formula
+constants constant text num number numbers date dates bool err error errors labels label headers header
+more distinct samples sample names name links link connections connection queries query pivot pivots
+tables table ext fn workbook file files path source sources data type types kind count counts first last
+result results none empty blank truncated cap capped vba project present macros macro defined external
+this all totals total subtotal sub grand item items list lists index key keys id ids no nos ref refs
+reference lookup map mapping mapped unmapped config setting settings parameter parameters param input
+inputs output outputs raw temp tmp template working copy paste pasted check checks checked flag flags
+status note notes comment comments remark remarks description desc detail details summary breakdown
+report reports reporting view views tab tabs section step steps stage version final draft old new prev
+previous prior current next latest today yesterday tomorrow now as of at by for from in into of on or and
+the to with without per vs versus is are be was not if then else true false yes ok na nil null other others
+misc miscellaneous various general main master control dashboard overview desensitised structure chart depth same shape similar similarity dependencies reads layout groups group shapes
+
+# time
+day days daily week weeks weekly month months monthly mth mtd quarter quarterly qtd year years yearly
+annual annually ytd itd inception period periods start end begin beginning ending open opening close
+closing closed eod sod bod time timestamp hour hours minute minutes am pm jan feb mar apr may jun jul aug
+sep sept oct nov dec january february march april june july august september october november december
+mon tue wed thu fri sat sun monday tuesday wednesday thursday friday saturday sunday business calendar
+holiday holidays tenor term maturity expiry expiration duration days
+
+# currencies / units
+ccy ccys currency currencies fx rate rates spot forward cross jpy usd sgd hkd eur gbp aud cny cnh krw twd
+chf cad nzd inr thb myr idr php local base functional reporting converted conversion equivalent equiv
+bps bp pct percent percentage ratio unit units lot lots size multiplier factor scale thousand million
+billion mn bn mm
+
+# nav / fund accounting
+nav gav aum net gross asset assets liability liabilities equity capital fund funds class classes series
+share shares unit holder holders outstanding issued subscription subscriptions redemption redemptions
+sub red switch transfer transfers contribution distribution dividend dividends div income expense
+expenses fee fees management mgmt performance perf incentive admin administration administrator audit
+legal custody custodian director directors regulatory org organisational organizational setup cost costs
+accrual accruals accrued accrue payable payables receivable receivables prepaid prepayment amortisation
+amortization amortised amortized provision provisions reserve reserves tax taxes withholding wht vat gst
+stamp duty levy hurdle high water mark hwm crystallised crystallized crystallisation equalisation
+equalization estimate estimated est estimates actual actuals official shadow preliminary prelim flash
+variance var diff difference differences break breaks recon reconciliation reconcile reconciled
+tolerance threshold adjustment adjustments adj adjusted manual override overrides correction true up
+balance balances bal opening closing movement movements change changes chg delta roll rollforward
+rollover carry carried brought forward bf cf return returns ror growth cumulative cum average avg mean
+weighted weight weights sum min max abs sign positive negative plus minus long short ls exposure
+leverage lmv smv gmv nmv
+
+# positions / trading
+cash pos position positions holding holdings portfolio book books strategy strategies desk trader pm
+security securities instrument instruments product products stock stocks equities bond bonds etf index
+indices future futures fut futs option options opt cfd cfds swap swaps trs otc listed contract contracts
+underlying symbol ticker code codes isin sedol cusip ric bbg bloomberg exchange market markets mkt
+country sector industry side buy sell bought sold cover bs direction quantity qty amount amt notional
+price prices px last settle settlement settled unsettled pending trade trades traded trading execution
+exec fill fills order orders allocation alloc avg vwap cost basis fifo lifo wac realised realized
+unrealised unrealized pl pnl profit loss gain gains losses mtm mark valuation value values valued mv
+market cap proceeds consideration commission commissions comm brokerage financing finance funding
+interest int borrow borrowing lending lend loan loans stock sbl repo rebate fee spread margin margins
+initial maintenance variation im vm requirement required req collateral excess deficit haircut
+dividend corporate action actions ca split rights ex record pay payment payments paid receive received
+deposit deposits withdrawal withdrawals wire wires journal journals entry entries ledger gl account
+accounts acct acc counterparty counterparties cpty broker brokers pb prime custodian bank banks clearing
+clearer statement statements confirmation confirm confo pms oms ems system internal in house inhouse
+pwd tbc tbd
+
+# power query / misc keywords
+let source each type any promoted changed added removed filtered sorted renamed merged expanded grouped
+navigation content contents binary csv excel folder odbc sql database server

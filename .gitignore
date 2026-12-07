@@ -1,0 +1,21 @@
+# Confidential inputs, keys and lookups: never commit
+private_data/
+out/
+.env
+*.key
+
+# Data files
+*.xls
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.parquet
+*.json
+!.claude/*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
