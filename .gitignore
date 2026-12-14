@@ -19,3 +19,6 @@ out/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Local folder settings for tools/pb_filter
+tools/pb_filter/paths.ini
