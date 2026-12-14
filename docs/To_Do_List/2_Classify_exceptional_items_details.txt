@@ -1,0 +1,31 @@
+C:\Users\livan\Documents\ops_SN\private_data\pb
+contains private and confidential data so you need to mask the values before analysing the file.
+Actual values in this file should not go to claude servers. 
+
+C:\Users\livan\Documents\ops_SN\private_data\pb
+PB daily trade data likely aggregated are in their respective date folders for each of the 3 PBs that we have
+GS, MS and Nomura
+
+"Trade Date Detail" sheet for GS
+The only sheet in MS csv
+"CashBalance_Detail" in Nomura
+
+I'm still discovering the files, I'm not sure why there are so many files for each date, and whether they need to be aggregated
+
+Objective: we need a script/scripts to filter out miscellaneous items
+i.e. non equities, futures, cfd trades/pnl 
+misc items include: dividends, accruals, other cash movements that are not related to normal trading activity
+When in doubt please filter them out first
+These misc items will then need to be categorised and so that they can be used for nav adjustments according to the time-lag we understand from your analysis of historical records
+
+I need a clear and presentable way to present the results findings in possibly an excel workbook to xc my colleague
+
+Some challenges to the filtering are:
+- the different PBs use different formats
+- the indicators of something being exceptional as an item may be spread across different columns
+
+Do not access N:. All the required files for your analysis is in Private data
+
+There may be other relevant files, but once again, these are confidential data and somehow need to be masked before your analysis
+you are allowed to analyse all the files in private data, for data files you can analyse them once they are masked because we do not want confidential data to flow to claude servers
+but for scripts it is fine for you to read them without masking 

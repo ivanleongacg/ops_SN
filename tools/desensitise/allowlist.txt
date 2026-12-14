@@ -69,3 +69,24 @@ pwd tbc tbd
 # power query / misc keywords
 let source each type any promoted changed added removed filtered sorted renamed merged expanded grouped
 navigation content contents binary csv excel folder odbc sql database server
+
+# PB statement vocabulary (generic activity / transaction words; no names, tickers or account codes)
+activity activities non normalized normalised extract processed generated run client manager
+yen japanese dollar dollars hong kong singapore australian euro pound sterling korean won taiwan
+chinese yuan renminbi offshore zealand canadian swiss franc british
+cancel cancelled canceled cancellation corrected rebook rebooked amend amended amendment reversal
+reverse reversed debit credit realized pay coupon reclaim lieu manufactured merger tender spinoff
+spin off exercise exercised assignment assigned expired premium call put purchase sale receipt
+delivery deliver delivered free against fail failed sweep money movement future financing reset
+resets gross deficit ticket charge charges origin issue issuer nominal principal original
+executing outstanding indicator strike legacy cover unwind closeout partial full termination
+terminate terminated handling safekeeping injection write breaks typebreak mini large growth
+nikkei topix jgb mothers osaka est edt jst gmt utc borrowed loaned lent recall recalled returned
+return mark marked equity vm col bonus stock scrip cashless fractional fraction rounding odd
+physical electronic incoming outgoing inward outward inter intra company sub fund funds master
+feeder give up giveup clearing cleared execution regulatory exchange fees commission overnight
+accrued monthly billing invoice invoiced research soft subscription data vendor service services
+compensation claim claims penalty penalties buyin buy-in late csdr balance carried
+
+# reviewer comment words (catalogue DECISION / notes columns)
+normal it its but sure unsure maybe check confirm confirmed think should
