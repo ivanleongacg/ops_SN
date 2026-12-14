@@ -5,7 +5,7 @@ Last updated 13 Dec 2026.
 
 ## 1. Why this task exists
 
-The shadow NAV project (`docs/requirements/1_initial_brief.txt`) replicates the NAV workbook as
+The S_N project (`docs/requirements/1_initial_brief.txt`) replicates the NAV workbook as
 database tables. Most of the NAV is driven by regular feeds (trade file, market values, lending fee,
 futures and CFD P&L). A smaller set of cash movements is not part of normal trading and is entered
 into the workbook by hand as cash adjustments: dividends, interest, deposits and withdrawals,
