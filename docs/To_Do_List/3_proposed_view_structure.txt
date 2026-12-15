@@ -1,0 +1,7 @@
+please update C:\Users\livan\Documents\ops_SN\docs\diagrams\architecture.drawio
+based on your understanding of the input files structure required to propose a 
+layered view bigquery structure for the final computation of shadow nav.
+
+Basically the final product of this project is to mirror the nav calculation in gcp 
+in bigquery and we can do that through layered views and the objective of this task is for you to propose the structure in a diagram.
+

@@ -1,0 +1,2 @@
+I need to propose a big query view structure with the details here
+in C:\Users\livan\Documents\ops_SN\docs\To_Do_List\3_proposed_view_structure.txt
