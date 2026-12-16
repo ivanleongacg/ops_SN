@@ -1,0 +1,32 @@
+so one of the challenges of this project Ivan feels is the vast data sources,
+but we need a structure and we need to move ahead fast
+
+XC is the domain expert who has summarised the formula for the nav calculation
+"C:\Users\livan\Documents\ops_SN\docs\To_Do_List\Week2_S_N_20261215.xlsx"
+he has currently almost completed GS and is starting on Nomura and then MS. GS and Nomura have the two largest position sizes. 
+XC has prototyped the 
+
+Ivan's role is to follow behind XC and be the technical implementer for the productionalised code. the architecture at its base is 
+somewhat agreed with XC C:\Users\livan\Documents\ops_SN\docs\diagrams\architecture_1_sources_to_nav.pdf
+now Ivan (me the operator of this claude agent and repo)
+
+The calendar is quite tight, XC is on leave  18 Dec, 21 Dec and 28 dec - 1 Jan while ivan is on leave 1 Jan to 10 Jan
+
+Proposed plan (Ivan) since this is me and you can only act on my deliverables, although we can collate clarification points to clarify oneshot with XC
+Ivan has also created a groupchat with XC to update him daily on what Ivan has done.
+
+To Do:
+The proposed next steps:
+1. propose a plan for ivan to build all the tables required in the project-acg-trade-recon-data 
+(this gcp project is currently shared with some other projects so there needs to be an organised way for the data to be stored. I havent decided whether the raw data should be in gcs bucket but thats the structure for some other projects)
+2. Do you think the way forward to identify the data sources according to the architecture file and upload the oct month full data (30 Sep is the starting balanced used by XC)
+is the right way forward to work concurrently with XC
+- some of the enfusion datasources can be retrieved via api to the webservice urls here: "C:\Users\livan\Documents\ops_SN\private_data\enfusion_reports\enfusion_source_files.txt"
+- the enfusion api call code can be found in "C:\Users\livan\Documents\trading_shortsell_reporting"
+
+3. some of the logic for the calculation of the views for the intermediate pnl values in the summary in C:\Users\livan\Documents\ops_SN\docs\To_Do_List\Week2_S_N_20261215.xlsx
+basically this S_N file sheet "M20" is xc's attempt at recalculating the GS nav for M20 as a sample, so the logic to derive some of the main values here are in the scripts 
+in the folder here: C:\Users\livan\Documents\ops_SN\private_data
+
+
+
