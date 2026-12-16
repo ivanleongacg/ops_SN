@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" version="24.0.0" type="device">
   <diagram id="page_a" name="1 Sources to NAV">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2820" pageHeight="1500" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2820" pageHeight="1570" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="a_title" value="&lt;b&gt;S_N: proposed BigQuery view structure for the shadow NAV. Page 1 of 2: sources to NAV.&lt;/b&gt; Design proposal for review, 15 Dec 2026. Nothing is built." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=10;strokeColor=none;" vertex="1" parent="1">
+        <mxCell id="a_title" value="&lt;b&gt;S_N: BigQuery view structure. Page 1 of 2: sources to NAV.&lt;/b&gt; Build status as at 16 Dec 2026 for the test range 01 to 30 Oct 2026. Thick green outline = in the bucket, loaded or built. Thick amber = partly. No thick outline = pending." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=10;strokeColor=none;" vertex="1" parent="1">
           <mxGeometry x="20" y="10" width="2770" height="40" as="geometry" />
         </mxCell>
         <mxCell id="a_b_src" value="1. Source files (grain, frequency)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
@@ -29,88 +29,91 @@
         <mxCell id="a_b_lane" value="Manual input, reference&lt;br&gt;sn_input, sn_ref" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F2F9;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="20" y="205" width="200" height="965" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pb" value="&lt;b&gt;PB daily activity files&lt;/b&gt;&lt;br&gt;GS, MS, Nomura&lt;br&gt;1 file per account per day&lt;br&gt;through the task 2 classifier" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_pb" value="&lt;b&gt;PB daily activity files&lt;/b&gt;&lt;br&gt;GS, MS, Nomura&lt;br&gt;1 file per account per day&lt;br&gt;through the task 2 classifier&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 01 Oct to 03 Nov 2026&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="580" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_div" value="&lt;b&gt;Enfusion dividend and interest cash flow report&lt;/b&gt;&lt;br&gt;1 row per cash flow&lt;br&gt;daily, open flows only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_div" value="&lt;b&gt;PB dividend and accrual reports&lt;/b&gt;&lt;br&gt;GS, MS, Nomura; one format per PB&lt;br&gt;1 row per dividend event&lt;br&gt;frequency to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="750" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pos" value="&lt;b&gt;Enfusion EOD_Daily_Pos&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_pos" value="&lt;b&gt;Enfusion EOD_Daily_Pos&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pnl" value="&lt;b&gt;Enfusion EOD_Daily_PnL&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_pnl" value="&lt;b&gt;Enfusion EOD_Daily_PnL&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1090" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_trd" value="&lt;b&gt;Enfusion EOD_Trades_Ops&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;daily" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_trd" value="&lt;b&gt;Enfusion EOD_Trades_Ops&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1260" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_mrg" value="&lt;b&gt;MarginResult file&lt;/b&gt;&lt;br&gt;1 row per account and PB&lt;br&gt;daily&lt;br&gt;source system to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_mrg" value="&lt;b&gt;MarginResult file&lt;/b&gt;&lt;br&gt;1 row per account and PB&lt;br&gt;daily&lt;br&gt;source system to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;IN BUCKET: 21 days, no 12 Oct&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1430" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_lend" value="&lt;b&gt;Lending fee estimate&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;daily&lt;br&gt;SOURCE NOT IDENTIFIED" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+        <mxCell id="a_s_lend" value="&lt;b&gt;Lending fee file&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;1 workbook per day&lt;br&gt;system or typed: to confirm&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1600" y="88" width="156" height="98" as="geometry" />
         </mxCell>
         <mxCell id="a_s_fxt" value="&lt;b&gt;FX transaction report&lt;/b&gt;&lt;br&gt;1 row per transaction leg&lt;br&gt;frequency to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="1770" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_fxr" value="&lt;b&gt;FX rates&lt;/b&gt;&lt;br&gt;date x currency&lt;br&gt;daily&lt;br&gt;typed today; feed to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_fxr" value="&lt;b&gt;Existing BigQuery FX table&lt;/b&gt;&lt;br&gt;FX rates to JPY&lt;br&gt;1 row per currency per day&lt;br&gt;already loaded for other projects" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="1940" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_ext" value="&lt;b&gt;PB cash statement and administrator reports&lt;/b&gt;&lt;br&gt;per account, currency or series&lt;br&gt;frequency to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_pbf" value="&lt;b&gt;PB futures account files&lt;/b&gt;&lt;br&gt;GS journal entries&lt;br&gt;Nomura daily account summary&lt;br&gt;MS: to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;IN BUCKET: GS 3 files, Nomura 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="2110" y="88" width="156" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="a_s_ext" value="&lt;b&gt;PB cash statement and administrator reports&lt;/b&gt;&lt;br&gt;per account, currency or series&lt;br&gt;administrator: month-end" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="2450" y="88" width="156" height="98" as="geometry" />
         </mxCell>
         <mxCell id="a_s_wb" value="&lt;b&gt;NAV workbook results&lt;/b&gt;&lt;br&gt;for the parallel run&lt;br&gt;daily" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="2620" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_lg1" value="Table (sn_raw, sn_input, sn_ref, snap_*)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
-          <mxGeometry x="2110" y="88" width="326" height="21" as="geometry" />
+        <mxCell id="a_lg1" value="Table" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="2280" y="88" width="156" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="a_lg2" value="View (sn_stg, sn_comp, sn_nav, sn_chk)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
-          <mxGeometry x="2110" y="113" width="326" height="21" as="geometry" />
+        <mxCell id="a_lg2" value="View" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="2280" y="113" width="156" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="a_lg3" value="Not known yet or to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
-          <mxGeometry x="2110" y="138" width="326" height="21" as="geometry" />
+        <mxCell id="a_lg3" value="Not known yet" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="2280" y="138" width="156" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="a_lg4" value="Calculated for a check only, not in NAV" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;" vertex="1" parent="1">
-          <mxGeometry x="2110" y="163" width="326" height="21" as="geometry" />
+        <mxCell id="a_lg4" value="Check only, not in NAV" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="2280" y="163" width="156" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_pb" value="&lt;b&gt;raw_pb_activity_gs&lt;br&gt;raw_pb_activity_ms&lt;br&gt;raw_pb_activity_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;with classifier columns" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_pb" value="&lt;b&gt;raw_pb_activity_gs&lt;br&gt;raw_pb_activity_ms&lt;br&gt;raw_pb_activity_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;with classifier columns&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 49,299 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="580" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e1" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_pb" target="a_r_pb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_div" value="&lt;b&gt;raw_enf_div_int_cashflow&lt;/b&gt;&lt;br&gt;1 row per cash flow per file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_div" value="&lt;b&gt;raw_pb_dividend_gs&lt;br&gt;raw_pb_dividend_ms&lt;br&gt;raw_pb_dividend_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
           <mxGeometry x="750" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e2" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_div" target="a_r_div">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_pos" value="&lt;b&gt;raw_enf_position&lt;/b&gt;&lt;br&gt;1 row per position per file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_pos" value="&lt;b&gt;raw_enf_position&lt;/b&gt;&lt;br&gt;1 row per position per file&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 544,888 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e3" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_pos" target="a_r_pos">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_pnl" value="&lt;b&gt;raw_enf_pnl&lt;/b&gt;&lt;br&gt;1 row per position per file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_pnl" value="&lt;b&gt;raw_enf_pnl&lt;/b&gt;&lt;br&gt;1 row per position per file&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 544,887 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1090" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e4" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_pnl" target="a_r_pnl">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_trd" value="&lt;b&gt;raw_enf_trade&lt;/b&gt;&lt;br&gt;1 row per trade per file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_trd" value="&lt;b&gt;raw_enf_trade&lt;/b&gt;&lt;br&gt;1 row per trade per file&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 34,650 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1260" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e5" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_trd" target="a_r_trd">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_mrg" value="&lt;b&gt;raw_margin_result&lt;/b&gt;&lt;br&gt;1 row per account and PB per file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_mrg" value="&lt;b&gt;raw_margin_result&lt;/b&gt;&lt;br&gt;1 row per account and PB per file&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;LOADED: 542 rows, 21 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1430" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e6" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_mrg" target="a_r_mrg">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_lend" value="&lt;b&gt;raw_lending_fee&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+        <mxCell id="a_r_lend" value="&lt;b&gt;raw_lending_fee&lt;/b&gt;&lt;br&gt;1 row per file row&lt;br&gt;cash and CFD lending&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 5,280 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1600" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e7" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_lend" target="a_r_lend">
@@ -122,25 +125,31 @@
         <mxCell id="a_e8" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_fxt" target="a_r_fxt">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_fxr" value="&lt;b&gt;raw_fx_rate&lt;/b&gt;&lt;br&gt;date x currency pair&lt;br&gt;with source" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_fxr" value="&lt;b&gt;existing FX rate table&lt;/b&gt;&lt;br&gt;read in place, no copy in sn_raw" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
           <mxGeometry x="1940" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e9" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_fxr" target="a_r_fxr">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="a_r_pbf" value="&lt;b&gt;raw_pb_fut_journal_gs&lt;br&gt;raw_pb_fut_summary_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;LOADED: GS and Nomura; MS open&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="2110" y="233" width="156" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e10" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_pbf" target="a_r_pbf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
         <mxCell id="a_r_ext" value="&lt;b&gt;raw_ext_cash_statement&lt;br&gt;raw_admin_valuation&lt;br&gt;raw_admin_balance&lt;br&gt;raw_admin_series&lt;/b&gt;&lt;br&gt;as delivered" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
           <mxGeometry x="2450" y="233" width="156" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="a_e10" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_ext" target="a_r_ext">
+        <mxCell id="a_e11" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_ext" target="a_r_ext">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_r_wb" value="&lt;b&gt;raw_workbook_nav&lt;/b&gt;&lt;br&gt;date x level x key&lt;br&gt;account, master, class" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
           <mxGeometry x="2620" y="233" width="156" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="a_e11" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_wb" target="a_r_wb">
+        <mxCell id="a_e12" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_wb" target="a_r_wb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_ref" value="&lt;b&gt;sn_ref&lt;/b&gt;&lt;br&gt;ref_account&lt;br&gt;ref_calendar&lt;br&gt;ref_ledger_item&lt;br&gt;ref_pb_misc_map&lt;br&gt;ref_share_class_series&lt;br&gt;&lt;i&gt;read by staging and later layers; arrows omitted&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#FFFFFF;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_ref" value="&lt;b&gt;sn_ref&lt;/b&gt;&lt;br&gt;ref_account (PB account list)&lt;br&gt;ref_calendar&lt;br&gt;ref_ledger_item&lt;br&gt;ref_pb_misc_map&lt;br&gt;ref_share_class_series&lt;br&gt;&lt;i&gt;read by staging and later layers; arrows omitted&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#FFFFFF;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="30" y="245" width="180" height="108" as="geometry" />
         </mxCell>
         <mxCell id="a_in_adj" value="&lt;b&gt;in_manual_adjustment&lt;/b&gt;&lt;br&gt;1 row per typed entry, with reason and user" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
@@ -158,79 +167,85 @@
         <mxCell id="a_g_pb" value="&lt;b&gt;stg_pb_activity&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;3 PBs in common columns" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="580" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e12" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pb" target="a_g_pb">
+        <mxCell id="a_e13" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pb" target="a_g_pb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_div" value="&lt;b&gt;stg_enf_div_cashflow&lt;/b&gt;&lt;br&gt;1 row per cash flow&lt;br&gt;ex-date, pay date" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_div" value="&lt;b&gt;stg_pb_dividend&lt;/b&gt;&lt;br&gt;1 row per dividend event&lt;br&gt;3 PBs in common columns&lt;br&gt;ex-date, pay date" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="750" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e13" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_div" target="a_g_div">
+        <mxCell id="a_e14" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_div" target="a_g_div">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_pos" value="&lt;b&gt;stg_enf_position&lt;/b&gt;&lt;br&gt;date x account x instrument" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_pos" value="&lt;b&gt;stg_enf_position&lt;/b&gt;&lt;br&gt;date x account x instrument&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e14" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pos" target="a_g_pos">
+        <mxCell id="a_e15" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pos" target="a_g_pos">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_pnl" value="&lt;b&gt;stg_enf_pnl&lt;/b&gt;&lt;br&gt;date x account x instrument" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1090" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e15" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pnl" target="a_g_pnl">
+        <mxCell id="a_e16" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pnl" target="a_g_pnl">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_trd" value="&lt;b&gt;stg_enf_trade&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;latest version only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1260" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e16" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_trd" target="a_g_trd">
+        <mxCell id="a_e17" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_trd" target="a_g_trd">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_mrg" value="&lt;b&gt;stg_margin&lt;/b&gt;&lt;br&gt;date x account" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1430" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e17" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_mrg" target="a_g_mrg">
+        <mxCell id="a_e18" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_mrg" target="a_g_mrg">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_lend" value="&lt;b&gt;stg_lending_fee&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+        <mxCell id="a_g_lend" value="&lt;b&gt;stg_lending_fee&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1600" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e18" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_lend" target="a_g_lend">
+        <mxCell id="a_e19" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_lend" target="a_g_lend">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_fxt" value="&lt;b&gt;stg_fx_trade&lt;/b&gt;&lt;br&gt;1 row per FX leg&lt;br&gt;account_id resolved" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1770" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e19" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxt" target="a_g_fxt">
+        <mxCell id="a_e20" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxt" target="a_g_fxt">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_fxr" value="&lt;b&gt;stg_fx_rate&lt;/b&gt;&lt;br&gt;date x currency&lt;br&gt;rate to JPY&lt;br&gt;&lt;i&gt;read by every conversion; arrows omitted&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="1940" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e20" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxr" target="a_g_fxr">
+        <mxCell id="a_e21" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxr" target="a_g_fxr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_g_pbf" value="&lt;b&gt;stg_pb_futures_account&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;margin excess or deficit and cash moved, as reported by the PB" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="2110" y="393" width="156" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e22" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pbf" target="a_g_pbf">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_ext" value="&lt;b&gt;stg_ext_statement&lt;/b&gt;&lt;br&gt;date x account or series x item" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="2450" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e21" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_ext" target="a_g_ext">
+        <mxCell id="a_e23" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_ext" target="a_g_ext">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_g_wb" value="&lt;b&gt;stg_workbook_nav&lt;/b&gt;&lt;br&gt;date x level x key" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="2620" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_e22" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_wb" target="a_g_wb">
+        <mxCell id="a_e24" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_wb" target="a_g_wb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e23" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pb" target="a_g_misc">
+        <mxCell id="a_e25" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pb" target="a_g_misc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e24" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_misc" target="a_g_adj">
+        <mxCell id="a_e26" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_misc" target="a_g_adj">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e25" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2380;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_adj" target="a_g_adj">
+        <mxCell id="a_e27" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2380;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_adj" target="a_g_adj">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e26" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.7620;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_dec" target="a_g_adj">
+        <mxCell id="a_e28" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.7620;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_dec" target="a_g_adj">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_c_adj" value="&lt;b&gt;comp_adjustment&lt;/b&gt;&lt;br&gt;date x account x currency x ledger item&lt;br&gt;other cost, transfers, interest, VM account, cash outside PB" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
@@ -242,7 +257,7 @@
         <mxCell id="a_c_cfdpb" value="&lt;b&gt;comp_cfd_pnl_pb&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, PB side&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;check only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="580" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_mv" value="&lt;b&gt;comp_equity_mv&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 1 (to confirm)&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;long and short market value" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+        <mxCell id="a_c_mv" value="&lt;b&gt;comp_equity_mv&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 1 (to confirm)&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;long and short market value&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 1,689 of 1,689&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="750" y="548" width="156" height="120" as="geometry" />
         </mxCell>
         <mxCell id="a_c_cfd" value="&lt;b&gt;comp_cfd_pnl&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, in-house&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;realized, unrealized" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
@@ -260,7 +275,7 @@
         <mxCell id="a_c_foc" value="&lt;b&gt;comp_fut_opt_trade_cash&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;futures and option commission, option premium" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
           <mxGeometry x="1600" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_mrg" value="&lt;b&gt;comp_futures_margin&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 3&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;required margin; actual excess or deficit from PB misc items" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+        <mxCell id="a_c_mrg" value="&lt;b&gt;comp_futures_margin&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 3&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;required margin; excess or deficit tied to the PB futures file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
           <mxGeometry x="1770" y="548" width="156" height="120" as="geometry" />
         </mxCell>
         <mxCell id="a_c_lend" value="&lt;b&gt;comp_lending_fee&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 2&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
@@ -272,10 +287,10 @@
         <mxCell id="a_c_pwd" value="&lt;b&gt;Component 6: 'PWD TBC'&lt;/b&gt;&lt;br&gt;not identified in the workbook or the scripts&lt;br&gt;question for xc" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="2280" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_e27" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.3000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_adj" target="a_c_adj">
+        <mxCell id="a_e29" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.3000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_adj" target="a_c_adj">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e28" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_adj" target="a_c_div">
+        <mxCell id="a_e30" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_adj" target="a_c_div">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="349" y="506" />
@@ -283,7 +298,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e29" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_div" target="a_c_div">
+        <mxCell id="a_e31" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_div" target="a_c_div">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="828" y="515" />
@@ -291,10 +306,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e30" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pb" target="a_c_cfdpb">
+        <mxCell id="a_e32" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pb" target="a_c_cfdpb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e31" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pos" target="a_c_mv">
+        <mxCell id="a_e33" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pos" target="a_c_mv">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="998" y="506" />
@@ -302,7 +317,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e32" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.2500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_cfd">
+        <mxCell id="a_e34" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.2500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_cfd">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1129" y="515" />
@@ -310,10 +325,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e33" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_fut">
+        <mxCell id="a_e35" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_fut">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e34" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_opt">
+        <mxCell id="a_e36" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pnl" target="a_c_opt">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1207" y="506" />
@@ -321,7 +336,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e35" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_trd" target="a_c_trd">
+        <mxCell id="a_e37" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_trd" target="a_c_trd">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1322" y="515" />
@@ -329,7 +344,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e36" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_trd" target="a_c_foc">
+        <mxCell id="a_e38" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.7000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_trd" target="a_c_foc">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1369" y="534" />
@@ -337,7 +352,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e37" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_mrg" target="a_c_mrg">
+        <mxCell id="a_e39" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_mrg" target="a_c_mrg">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1508" y="506" />
@@ -345,7 +360,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e38" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_lend" target="a_c_lend">
+        <mxCell id="a_e40" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_lend" target="a_c_lend">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1678" y="515" />
@@ -353,7 +368,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e39" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_fxt" target="a_c_fx">
+        <mxCell id="a_e41" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_fxt" target="a_c_fx">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1848" y="534" />
@@ -361,40 +376,48 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="a_e42" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8500;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_pbf" target="a_c_mrg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2188" y="542" />
+              <mxPoint x="1903" y="542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
         <mxCell id="a_n_mov" value="&lt;b&gt;nav_ledger_movement&lt;/b&gt;&lt;br&gt;date x account x currency x ledger item x source view: all component views stacked in one long form" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
           <mxGeometry x="240" y="720" width="2026" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="a_e40" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.0385;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_adj" target="a_n_mov">
+        <mxCell id="a_e43" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.0385;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_adj" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e41" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.1224;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_div" target="a_n_mov">
+        <mxCell id="a_e44" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.1224;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_div" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e42" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.2902;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_mv" target="a_n_mov">
+        <mxCell id="a_e45" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.2902;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_mv" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e43" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3741;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_cfd" target="a_n_mov">
+        <mxCell id="a_e46" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3741;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_cfd" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e44" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4580;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_fut" target="a_n_mov">
+        <mxCell id="a_e47" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4580;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_fut" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e45" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5420;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_opt" target="a_n_mov">
+        <mxCell id="a_e48" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5420;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_opt" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e46" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.6259;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_trd" target="a_n_mov">
+        <mxCell id="a_e49" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.6259;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_trd" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e47" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7098;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_foc" target="a_n_mov">
+        <mxCell id="a_e50" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7098;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_foc" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e48" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7937;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_mrg" target="a_n_mov">
+        <mxCell id="a_e51" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.7937;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_mrg" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e49" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8776;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_lend" target="a_n_mov">
+        <mxCell id="a_e52" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8776;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_lend" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e50" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.9615;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_fx" target="a_n_mov">
+        <mxCell id="a_e53" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.9615;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c_fx" target="a_n_mov">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_in_open" value="&lt;b&gt;in_opening_balance&lt;/b&gt;&lt;br&gt;account x currency x ledger item at the cut-over date" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
@@ -412,16 +435,16 @@
         <mxCell id="a_n_snap" value="&lt;b&gt;snap_nav_daily (table)&lt;/b&gt;&lt;br&gt;date x level x key&lt;br&gt;written once per daily run; keeps each day's NAV as calculated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#D79B00;" vertex="1" parent="1">
           <mxGeometry x="1940" y="810" width="326" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="a_e51" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.1500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4563;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_mov" target="a_n_led">
+        <mxCell id="a_e54" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.1500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4563;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_mov" target="a_n_led">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e52" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_open" target="a_n_led">
+        <mxCell id="a_e55" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_open" target="a_n_led">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e53" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_led" target="a_n_acc">
+        <mxCell id="a_e56" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_led" target="a_n_acc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e54" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_acc" target="a_n_book">
+        <mxCell id="a_e57" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_acc" target="a_n_book">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_in_exp" value="&lt;b&gt;in_fund_expense&lt;/b&gt;&lt;br&gt;date x fund level x expense type&lt;br&gt;amount in USD" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=9;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
@@ -439,22 +462,22 @@
         <mxCell id="a_n_fnav" value="&lt;b&gt;nav_feeder_nav_daily&lt;/b&gt;&lt;br&gt;date&lt;br&gt;feeder GAV + management and performance fees from the classes" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
           <mxGeometry x="1940" y="940" width="326" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="a_e55" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.3000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4564;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_acc" target="a_n_mst">
+        <mxCell id="a_e58" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.3000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4564;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_acc" target="a_n_mst">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e56" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_exp" target="a_n_mst">
+        <mxCell id="a_e59" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_exp" target="a_n_mst">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e57" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_mst" target="a_n_fgav">
+        <mxCell id="a_e60" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_mst" target="a_n_fgav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e58" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_fgav" target="a_n_cls">
+        <mxCell id="a_e61" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_fgav" target="a_n_cls">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e59" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_cls" target="a_n_fnav">
+        <mxCell id="a_e62" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_cls" target="a_n_fnav">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e60" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_exp" target="a_n_fgav">
+        <mxCell id="a_e63" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.3000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_in_exp" target="a_n_fgav">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="120" y="1054" />
@@ -462,7 +485,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="a_e61" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_fnav" target="a_n_snap">
+        <mxCell id="a_e64" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_fnav" target="a_n_snap">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_n_p2" value="&lt;b&gt;Share class inputs and views&lt;/b&gt;&lt;br&gt;subscriptions, redemptions, weights, thresholds, FX forwards&lt;br&gt;see page 2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#E1D5E7;strokeColor=#9673A6;" vertex="1" parent="1">
@@ -471,10 +494,10 @@
         <mxCell id="a_n_perf" value="&lt;b&gt;nav_performance&lt;/b&gt;&lt;br&gt;date x class series&lt;br&gt;returns and AUM" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFE6CC;strokeColor=#D79B00;" vertex="1" parent="1">
           <mxGeometry x="1940" y="1070" width="326" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="a_e62" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.4000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_p2" target="a_n_cls">
+        <mxCell id="a_e65" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.4000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_p2" target="a_n_cls">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e63" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.8500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_cls" target="a_n_perf">
+        <mxCell id="a_e66" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.8500;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_n_cls" target="a_n_perf">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="1877" y="1055" />
@@ -512,13 +535,13 @@
         <mxCell id="a_k_wb" value="&lt;b&gt;chk_nav_vs_workbook&lt;/b&gt;&lt;br&gt;date x level x key&lt;br&gt;BigQuery less workbook&lt;br&gt;reads snap_nav_daily" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#E6D0DE;strokeColor=#996185;" vertex="1" parent="1">
           <mxGeometry x="2620" y="1234" width="156" height="115" as="geometry" />
         </mxCell>
-        <mxCell id="a_e64" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8761;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_ext" target="a_k_grp">
+        <mxCell id="a_e67" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8761;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_ext" target="a_k_grp">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e65" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_wb" target="a_k_wb">
+        <mxCell id="a_e68" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_g_wb" target="a_k_wb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_e66" value="ledger, account, fund and class views" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4328;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4328;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_b_nav" target="a_b_chk">
+        <mxCell id="a_e69" value="ledger, account, fund and class views" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.4328;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.4328;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_b_nav" target="a_b_chk">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="a_note0" value="&lt;b&gt;Reading the diagram&lt;/b&gt;&lt;br&gt;Bands run top to bottom, from source files to checks. Tables are in sn_raw, sn_input, sn_ref and snap_*; everything else is a view. Reference tables and stg_fx_rate are read by many views, so those arrows are left out. Check views name what they read inside the box." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;" vertex="1" parent="1">
@@ -529,6 +552,9 @@
         </mxCell>
         <mxCell id="a_note2" value="&lt;b&gt;Assumed for this version&lt;/b&gt;&lt;br&gt;NAV is calculated forward from a cut-over date using in_opening_balance. One run per day after the end-of-day files. Grain, keys and inputs of each view, assumptions and open questions are in docs/To_Do_List/3_proposed_view_structure_notes.md." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="1873" y="1385" width="917" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_status" value="&lt;b&gt;Also loaded on 16 Dec 2026, not drawn above.&lt;/b&gt; sn_raw.raw_enf_custodian_account (Enfusion custodian account list, candidate source for ref_account). sn_input.in_xc_*: eight inputs xc prepared (opening balances, dividends, interest, lending, FX, futures opening balances and adjustments). sn_chk.expected_xc_*: xc's offline results for October (cash positions, cash trades, CFD, futures and option P&amp;amp;L, futures and equity ledgers), and chk_equity_mv_vs_xc, which compares comp_equity_mv with xc's result. &lt;b&gt;Pending sources:&lt;/b&gt; PB dividend reports, FX transactions, administrator reports, NAV workbook results, MS futures margin." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;strokeColor=#1B7F3B;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1475" width="2770" height="56" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

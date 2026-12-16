@@ -1,0 +1,304 @@
+S_N: WHERE EACH SOURCE FILE IS, MAPPED TO THE ARCHITECTURE DIAGRAM
+==================================================================
+Prepared 15 Dec 2026, for verification before any loading starts.
+
+How this was built
+- Locations were found from file names, file counts and the dates in the file names only.
+  No data file was opened, so the contents are NOT verified. That is what the CHECK lines are for.
+- All paths are relative to  C:\Users\livan\Documents\ops_SN\private_data
+- "Diagram cell" is the box in band 1 "Source files" on page 1 of docs\diagrams\architecture.drawio
+  (same as architecture_1_sources_to_nav.pdf), followed by the raw table it feeds.
+- Coverage is counted against the period needed for the October run:
+  30 Sep 2026 (opening day), the 22 weekdays of October 2026, and 02 to 04 Nov 2026.
+- File name patterns are shortened; <date> means a date in the file or folder name.
+
+How to fill it in
+- STATUS is one of: FOUND, PARTIAL, MISSING, NOT CONFIRMED.
+- On each CHECK line write OK, or the correction.
+- On each FILL IN line write the real location, or "not available", or who to ask.
+
+
+PART A. SOURCES THAT ARE ON THE DIAGRAM (page 1, band 1, left to right)
+-----------------------------------------------------------------------
+
+A1. Diagram cell: "PB daily activity files (GS, MS, Nomura)"  ->  raw_pb_activity_gs / _ms / _nomura
+    STATUS    : FOUND
+    Location  : pb\<yyyymmdd>\GS\        files SRPB_*_Custody_Trade_Da_*.xls
+                pb\<yyyymmdd>\MS\        files MAC*TDX - Normalized Trade Date Activity Extract - Daily*
+                pb\<yyyymmdd>\Nomura\    files ConsolidatedCashBalance_*_DLY_<date>*.XLSX
+    Coverage  : 24 dated folders, 01 Oct to 03 Nov 2026. No folder for 30 Sep or 04 Nov.
+    Notes     : Each dated folder also has a "processed" subfolder and combined details_*.csv and
+                summary_*.csv files. I treated those as outputs of the cash reconciliation process,
+                not as raw sources.
+                Older and newer days are under pb_history (04 Jan 2023 to 11 Dec 2026).
+    CHECK     : Are the raw files in GS, MS and Nomura the right ones to load (not "processed")?  ______
+    CHECK     : Is the folder date the business date or the date the file was received?            ______
+
+A2. Diagram cell: "Enfusion dividend and interest cash flow report"  ->  raw_enf_div_int_cashflow
+    STATUS    : PARTIAL
+    Location  : enfusion_reports\enfusion_all_dividend_and_interest_cash_flows.xlsx
+    Coverage  : One workbook, not one file per day. The period it covers is not known.
+    FILL IN   : Is there a daily version, and where?  ________________________________________________
+    CHECK     : Does this one workbook cover 30 Sep to 04 Nov 2026?                                ______
+
+A3. Diagram cell: "Enfusion EOD_Daily_Pos"  ->  raw_enf_position
+    STATUS    : FOUND
+    Location  : enf_pos\EOD_Daily_Pos_Dev_<date>.csv
+    Coverage  : 01 to 30 Oct 2026, all 22 weekdays. Missing 30 Sep and 02 to 04 Nov.
+    Notes     : position_cash\ holds the same 22 files (same names and sizes). Load one copy only.
+    CHECK     : Is 30 Sep needed for positions, or is the opening balance enough?                  ______
+
+A4. Diagram cell: "Enfusion EOD_Daily_PnL"  ->  raw_enf_pnl
+    STATUS    : FOUND
+    Location  : enf_pnl_cfd_fut\EOD_Daily_PnL_Dev_<date>.csv
+    Coverage  : 30 Sep to 30 Oct 2026, complete (23 files). Missing 02 to 04 Nov.
+    Notes     : pnl_cfd_fut\ holds the same 23 files (same names and sizes). Load one copy only.
+    CHECK     : OK?                                                                                ______
+
+A5. Diagram cell: "Enfusion EOD_Trades_Ops"  ->  raw_enf_trade
+    STATUS    : FOUND
+    Location  : trades\enfusion\EOD_Trades_Ops_Dev_<date>.csv
+    Coverage  : 30 Sep to 30 Nov 2026, complete for the period needed (44 files).
+    CHECK     : OK?                                                                                ______
+
+A6. Diagram cell: "MarginResult file"  ->  raw_margin_result
+    STATUS    : PARTIAL
+    Location  : input\MarginResult\MarginResult_<date>*.csv
+    Coverage  : 21 files, 01 to 30 Oct 2026. Missing 30 Sep, 12 Oct and 02 to 04 Nov.
+                Two more MarginResult files (01 and 02 Oct) sit loose in input\.
+    Notes     : The file names have different endings after the date, so there may be more than
+                one version per day.
+    FILL IN   : Which system produces this file?  ____________________________________________________
+    CHECK     : Is 12 Oct missing because it is a Japanese holiday?                                ______
+    CHECK     : If two files exist for one date, which one counts?                                 ______
+
+A7. Diagram cell: "Lending fee estimate" (red, source not identified)  ->  raw_lending_fee
+    STATUS    : MISSING
+    Location  : Only a hand-prepared extract from the NAV workbook exists:
+                position_equity\lending.csv and position_equity\lending_cash.csv
+    Notes     : xc's Week2 sheet refers to a lending fee file per date under N:\OPT\Positions.
+                That file is not in the synced folder.
+    FILL IN   : Location of the lending fee file per date:  __________________________________________
+    FILL IN   : Is it produced by a system or typed by hand?  ________________________________________
+
+A8. Diagram cell: "FX transaction report"  ->  raw_fx_transaction
+    STATUS    : NOT CONFIRMED
+    Location  : Candidate only: pb\<yyyymmdd>\forwards_<date>.csv (one per dated folder, 23 files,
+                01 Oct to 03 Nov 2026)
+    FILL IN   : Is forwards_<date>.csv the FX transaction source? If not, where is it?
+                ______________________________________________________________________________
+    CHECK     : Does it hold spot conversions as well as forwards?                                 ______
+
+A9. Diagram cell: "FX rates"  ->  raw_fx_rate
+    STATUS    : MISSING (no source of its own)
+    Location  : Only a hand-prepared extract from the NAV workbook exists: position_equity\fx.csv
+    Notes     : There is also a sync conflict copy of fx.csv in the same folder; it should be removed
+                or ignored.
+    FILL IN   : Rate source to use (system, time of day, which currency pairs):  ___________________
+
+A10. Diagram cell: "PB cash statement and administrator reports"
+                    ->  raw_ext_cash_statement, raw_admin_valuation, raw_admin_balance, raw_admin_series
+    STATUS    : MISSING
+    Location  : Nothing for the period needed.
+                Candidates seen, not confirmed:
+                - pb\<yyyymmdd>\CashBalance.xlsm (the cash reconciliation workbook, one per day)
+                - pb_history\...\Settled_Cash_Statement_*.pdf (2023 to 2025 only, PDF)
+    Notes     : These feed check views only, not the NAV. They are not needed for the first stage.
+    FILL IN   : PB cash statement location:  _________________________________________________________
+    FILL IN   : Administrator report location:  ______________________________________________________
+
+A11. Diagram cell: "NAV workbook results"  ->  raw_workbook_nav
+    STATUS    : FOUND
+    Location  : NAV\NAV_AKITO<date>_temp.xlsb and NAV\NAV_AKITO<date>_temp_USD.xlsb
+    Coverage  : 215 files, 01 Sep to 11 Dec 2026. Several dates have extra versions (_v2, _V2 and others).
+    CHECK     : Which version per date is the final one to compare against?                        ______
+    CHECK     : Compare against _temp, _temp_USD, or both?                                         ______
+
+
+PART B. MANUAL INPUT AND REFERENCE TABLES ON THE DIAGRAM (left lane of page 1)
+------------------------------------------------------------------------------
+
+B1. Diagram cell: "in_opening_balance" (balances at the cut-over date, 30 Sep 2026)
+    STATUS    : FOUND (hand-prepared)
+    Location  : position_equity\cash_start.xlsx  (and cash_start.csv)
+                position_futures\futures_start.xlsx
+    Notes     : Both were taken from the NAV workbook.
+    CHECK     : Do they hold every account, or only the sample accounts xc is working on?          ______
+
+B2. Diagram cell: "in_manual_adjustment"
+    STATUS    : PARTIAL
+    Location  : position_futures\futures_adjustments.xlsx (futures only)
+    FILL IN   : Where are the other typed adjustments for October kept?  _____________________________
+
+B3. Diagram cell: "in_pb_misc_decision"
+    STATUS    : FOUND (from task 2)
+    Location  : lookup\pb_decisions.csv
+    CHECK     : Is this the current reviewed list?                                                 ______
+
+B4. Diagram cell: "in_fund_expense"
+    STATUS    : MISSING
+    FILL IN   : Location of fund expense entries:  ___________________________________________________
+
+B5. Diagram cell: "sn_ref" reference tables
+    ref_pb_misc_map         FOUND    tools\pb_filter\nav_map.csv (in the repo, not in private_data)
+    ref_account             PARTIAL  position_futures\Custodian_Account_Mapping_<date>.csv
+                                     (one Enfusion extract dated 03 Nov 2026; see C3)
+    ref_calendar            MISSING  The scripts use the Python "holidays" package for JPX.
+    ref_ledger_item         MISSING  To be written from the ledger column list in docs\nav_calculation.
+    ref_share_class_series  MISSING  Later stage.
+    FILL IN   : Is there an official holiday calendar file to use?  __________________________________
+
+
+PART C. FILES xc's SCRIPTS READ THAT ARE NOT ON THE DIAGRAM YET
+---------------------------------------------------------------
+These need a box added to the diagram once confirmed.
+
+C1. GS futures journal entries (read by generate_futures_cash.py for GS accounts)
+    STATUS    : FOUND
+    Location  : position_futures\gs\Journal Entry Default View_<date>.csv (3 files; the same 3 files
+                are also loose in position_futures\)
+    Coverage  : File dates 07 Oct to 08 Dec 2026. The settlement dates inside are not known.
+    Notes     : The script uses the most recently opened file, not a file per date.
+    CHECK     : Does the latest file cover settlement dates 30 Sep to 04 Nov 2026?                 ______
+
+C2. Nomura futures daily account summary (read by generate_futures_cash.py for Nomura accounts)
+    STATUS    : PARTIAL, 21 of 22 October days missing
+    Location  : position_futures\nomura\*_BODACCTSUM_DLY_<date>*.csv
+    Coverage  : 01 Oct 2026 only.
+    FILL IN   : Location of the files for 02 to 30 Oct 2026:  ________________________________________
+
+C3. Enfusion custodian account mapping (maps PB account numbers to MASTER<n>)
+    STATUS    : FOUND
+    Location  : position_futures\Custodian_Account_Mapping_<date>.csv
+    Coverage  : One extract dated 03 Nov 2026.
+    CHECK     : Is one extract enough, or did accounts change during October?                      ______
+
+C4. GS prior-day futures statements (PDF)
+    STATUS    : FOUND
+    Location  : position_futures\GS_fut_statements\GS-Statements-Prior_Day_Statements-*.pdf
+    Coverage  : 136 files, Jun to Dec 2026. No file dated 12, 19 or 26 Oct or 02 Nov (all Mondays),
+                which suggests the file date is the day after the statement date.
+    Notes     : PDF, so not loadable as it is. xc's script extract_info_from_text.py reads them.
+    CHECK     : Are these needed as a source, or only for xc's manual checking?                    ______
+
+C5. MS futures margin
+    STATUS    : NOT CONFIRMED
+    Location  : pb_history\MS future margin\ (7 files, "Balance Summary")
+    FILL IN   : Is this the MS equivalent of C1 and C2, and where are the October files?
+                ______________________________________________________________________________
+
+C6. Interest accrued
+    STATUS    : MISSING (no source of its own)
+    Location  : Only a hand-prepared extract from the NAV workbook exists: position_equity\interest.csv
+    FILL IN   : Source for interest accrued:  ________________________________________________________
+
+C7. Dividend accruals
+    STATUS    : PARTIAL
+    Location  : Hand-prepared extract from the NAV workbook: position_equity\div.csv
+                PB dividend and interest reports: pb\<digits>_div_int\GS\, \MS\, \Nmr\
+                (one month folder: GS 43 files, MS 118 files, Nomura 3 files)
+                Scripts that compile them: pb\compile_div_gs.py, compile_div_ms.py, compile_div_nomura.py
+    CHECK     : Which month does the _div_int folder cover?                                        ______
+    CHECK     : PB reports or the Enfusion report (A2) as the dividend source?                     ______
+
+C8. TORA trade files
+    STATUS    : NOT CONFIRMED
+    Location  : trades\tora\trades_*.csv (10 files, about 960 MB)
+    Notes     : None of xc's scripts read these.
+    CHECK     : Needed for S_N, or leave out?                                                      ______
+
+
+PART D. xc's OUTPUT FILES (not sources; used to test each view against)
+-----------------------------------------------------------------------
+
+D1. Daily intermediate files written by the compile_*.py scripts
+    input\cashPos\cashPos_<date>.csv         01 to 30 Oct 2026, 22 files
+    input\cashTrades\cashTrades_<date>.csv   01 to 30 Oct 2026, 22 files
+    input\cfdPnl\cfdPnl_<date>.csv           30 Sep to 30 Oct 2026, 23 files
+    input\futPnl\futPnl_<date>.csv           30 Sep to 30 Oct 2026, 23 files
+    input\optPnl\optPnl_<date>.csv           01 to 30 Oct 2026, 22 files (30 Sep is loose in input\)
+    CHECK     : Are these the latest runs of the scripts (several scripts changed on 15 Dec 2026)? ______
+
+D2. Results per account per day
+    position_futures\processed\MASTER<n>_<date>.json   01 to 30 Oct 2026, 24 files
+    position_equity\processed\MASTER<n>_<date>.json    01, 02 and 05 Oct 2026 only, 9 files
+    CHECK     : Which accounts have results so far?                                                ______
+
+
+PART E. SOURCES ON PAGE 2 OF THE DIAGRAM (share class detail, later stage)
+--------------------------------------------------------------------------
+None of these were found in the synced folder. They are not needed for the first stage.
+
+    in_subscription_order, in_redemption_order, in_series_roll_event     MISSING   ____________________
+    in_fx_forward_contract, in_fx_forward_point                          MISSING   ____________________
+    ref_share_class_series, ref_hurdle_rate, ref_investor_account        MISSING   ____________________
+
+
+STATUS AFTER DISCUSSION WITH xc (15 Dec 2026, updated 16 Dec 2026)
+---------------------------------------------
+The real paths, file names and project ID are kept out of this file, which is tracked in git.
+They are in private_data\source_file_locations_answers.txt, and the copy script
+tools\sync\sync_sn_sources.bat brings the files into private_data.
+
+Resolved:
+    A7   Lending fee: one workbook per day in a dated folder on the N: drive.
+         After sync: private_data\lending_fee\<date>\ (synced 16 Dec 2026; every weekday from
+         30 Sep to 04 Nov 2026 is present)
+         Still to confirm: produced by a system or typed by hand.
+    A9   FX rates: the existing BigQuery FX rate table that xc named, read in place.
+         The Enfusion report EOD_FX_PBD was tested on 16 Dec 2026 against the USD/JPY rate the
+         NAV workbook used (55 days from 01 Oct 2026): none of its three rate fields matched
+         exactly on any day, and about 6 days in 10 were within 0.2%. So it is not the
+         workbook's source.
+         Still to confirm: that the BigQuery table reproduces the workbook rate (not tested).
+    A3, A4, A5  Enfusion positions, P&L and trades: use a fresh pull through the API, not the
+         files exported earlier. tools\enfusion\pull_reports.py --date <yyyy-mm-dd> returns any
+         date (see docs\reference\enfusion_report_api.md). A fresh pull for 01 Oct 2026 has the
+         same columns as the earlier file and more rows (positions 644, P&L 167, trades 23).
+         Pulled so far: 30 Sep, 01 Oct, 02 to 04 Nov 2026.
+         After a pull: private_data\enfusion_reports\pulled\
+    C1   GS futures journal entries: xc's working folder on the N: drive (already synced).
+         Still to confirm: the settlement dates the latest file covers.
+    C2   Nomura futures account summary: xc's working folder on the N: drive.
+         After sync: private_data\position_futures\nomura\ (synced 16 Dec 2026; 01 to 30 Oct 2026
+         present; 30 Sep and 02 to 04 Nov 2026 are not)
+    A2, C7  Dividends: use the PB dividend files, one format per PB, not the Enfusion report.
+         Local copy: private_data\pb\<date>_div_int\ (one snapshot).
+         Still to confirm: is one snapshot enough to rebuild each day's accrual.
+    A10  Administrator reports: a month folder on the N: drive, month-end only.
+         After sync: private_data\admin\<yyyy>\<mm>\Reports\
+    B2   Typed adjustments: these are the categorised PB misc items from task 2.
+    B5   ref_account: a PB account number list from xc.
+         After sync: private_data\accounts\
+         The same mapping should be obtainable from Enfusion.
+
+Partly resolved:
+    C6   Interest accrued: use the administrator month-end report for now. It is one figure a
+         month and arrives late, so the daily NAV carries the last known figure. Keep in view:
+         a daily source.
+    A6   MarginResult: clarifying point. No day should be missing and the files should be on the
+         N: drive; Ivan to locate. Not in the local folder: 30 Sep, 12 Oct, 02 to 04 Nov 2026.
+
+Parked:
+    A8   FX transactions and forwards: to check again with xc.
+    C5   MS futures margin: xc is still looking into it.
+    B4   Fund expenses: feeder level, later stage.
+    Part E: later stage.
+
+Still missing locally:
+    30 Sep 2026   MarginResult (A6), PB activity (A1), Nomura futures summary (C2)
+    02 to 04 Nov  MarginResult (A6), Nomura futures summary (C2); PB activity (A1) has 02 and 03 Nov
+
+Agreed on 16 Dec 2026: dataset names sn_raw, sn_input, sn_ref, sn_stg, sn_comp, sn_nav, sn_chk.
+
+Test range, agreed on 16 Dec 2026: 01 to 30 Oct 2026 (22 weekdays), with opening balances as at the
+30 Sep 2026 close. 30 Sep and 02 to 04 Nov 2026 are not needed, so the files listed above as missing
+for those days are no longer gaps. Still missing inside the range: MarginResult for 12 Oct 2026, and
+PB dividend reports for every day except the one snapshot held.
+
+Changes made to the diagram as a result (page 1):
+    - "Enfusion dividend and interest cash flow report" replaced by "PB dividend and accrual reports".
+    - "Lending fee" is a normal source, no longer marked as not known.
+    - "FX rates" are read from the existing BigQuery FX rate table; no copy in sn_raw.
+    - New source "PB futures account files" (C1, C2), feeding comp_futures_margin.
+    - ref_account is built from the PB account list.

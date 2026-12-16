@@ -1,0 +1,12 @@
+OCR The statements C:\Users\livan\Documents\ops_SN\private_data\position_futures\GS_fut_statements
+with the objective of estimating the margin requirements for each instrument
+
+we understood also that FIFO method is being applied to the futures, such that closing in FIFO order does affect the margin requirements
+
+this exercise is mostly for the AEJ names margin requirements because there is a 
+jpx calculator for jp futures margin requirement that is quite accurately reengineered by XC already (not sure if the code is in this repo)
+
+please OCR what u can and propose the next steps forward.
+
+Do note that there's another main claude session doing the database and table building so be wary of that as well and dont clash or overwrite its work
+

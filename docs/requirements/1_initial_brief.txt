@@ -6,6 +6,9 @@ Objective of this project:
 Replicate the nav calculation process thats in the excel private file (details below)
 as database tables in the ops confo gcp project. 
 
+for this project there are two people working on it XC (the lead who is leading the logic and is the domain expert), 
+and Ivan (the person operating the claude agents and building the database and replicating xc's script logic into views or tables)
+
 Before that we need to analyse and document how the nav is being calculated in the excel file 
 what the datasources are
 what calculations are performed

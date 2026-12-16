@@ -51,11 +51,12 @@ Common keys: `business_date`, `account_id` (book, `MASTER<n>`, plus PB), `curren
 | Enfusion positions | `EOD_Daily_Pos_*.csv` | Position | Daily | `raw_enf_position` |
 | Enfusion P&L | `EOD_Daily_PnL_*.csv` | Position | Daily | `raw_enf_pnl` |
 | Enfusion trades | `EOD_Trades_Ops_*.csv` | Trade | Daily | `raw_enf_trade` |
-| Enfusion dividend and interest cash flows | `enfusion_all_dividend_and_interest_cash_flows` | Cash flow | Daily; open flows only | `raw_enf_div_int_cashflow` |
+| PB dividend and accrual reports (GS, MS, Nomura) | One report format per PB | Dividend event | To confirm | `raw_pb_dividend_gs`, `raw_pb_dividend_ms`, `raw_pb_dividend_nomura` |
+| PB futures account files | GS journal entries; Nomura daily account summary; MS to confirm | PB file row | Daily | `raw_pb_fut_journal_gs`, `raw_pb_fut_summary_nomura` |
 | PB daily activity (GS, MS, Nomura) | One file per account per day, through `tools/pb_filter/classify_pb.py` | PB file row, with class, misc reason and review flag | Daily | `raw_pb_activity_gs`, `_ms`, `_nomura` |
 | Futures margin requirement | `MarginResult_*.csv` | Account and PB | Daily | `raw_margin_result` |
-| Lending fee and CFD financing estimate | Not identified. Today the scripts read it back from the workbook | Date x account | Daily | `raw_lending_fee` (to confirm) |
-| FX rates | Typed in the workbook, with a source note | Date x currency | Daily | `raw_fx_rate` |
+| Lending fee and CFD financing | One lending fee workbook per day. System-produced or typed: to confirm | Date x account | Daily | `raw_lending_fee` |
+| FX rates | Existing BigQuery FX rate table used by other projects, read in place. The Enfusion `EOD_FX_PBD` report was tested as an alternative and did not reproduce the workbook's USD/JPY rate | Currency x date | Daily | none (read in place) |
 | FX transactions | Pasted custody report | Transaction leg | To confirm | `raw_fx_transaction` |
 | PB cash statement, administrator reports | Pasted per run | Account x currency; account; series | To confirm | `raw_ext_cash_statement`, `raw_admin_valuation`, `raw_admin_balance`, `raw_admin_series` |
 | NAV workbook results | The workbook, during the parallel run | Date x level (account, master, class) | Daily | `raw_workbook_nav` |
@@ -84,14 +85,15 @@ Reference tables:
 | `stg_enf_position` | Date x account x instrument | business_date, account_id, instrument | `raw_enf_position`, `ref_account` |
 | `stg_enf_pnl` | Date x account x instrument | same | `raw_enf_pnl`, `ref_account` |
 | `stg_enf_trade` | Trade, latest version | trade reference | `raw_enf_trade`, `ref_account` |
-| `stg_enf_div_cashflow` | Cash flow | account_id, instrument, ex-date, type | `raw_enf_div_int_cashflow`, `ref_account` |
+| `stg_pb_dividend` | Dividend event, three PBs in common columns | account_id, instrument, ex-date, type | `raw_pb_dividend_*`, `ref_account` |
+| `stg_pb_futures_account` | Date x account; margin excess or deficit and cash moved, as reported by the PB | business_date, account_id | `raw_pb_fut_journal_gs`, `raw_pb_fut_summary_nomura`, `ref_account` |
 | `stg_pb_activity` | PB file row, three PBs in common columns | pb, source file, source row | `raw_pb_activity_*`, `ref_account` |
 | `stg_pb_misc_item` | Misc row, or daily net per account and reason | pb, account_id, pb_date, misc_reason | `stg_pb_activity`, `ref_pb_misc_map`, `ref_calendar` |
 | `stg_adjustment` | Date x account x currency x ledger item x source row | business_date, account_id, currency, ledger_item, source id | `in_manual_adjustment`, `stg_pb_misc_item`, `in_pb_misc_decision` |
 | `stg_margin` | Date x account | business_date, account_id | `raw_margin_result`, `ref_account` |
 | `stg_lending_fee` | Date x account | business_date, account_id | `raw_lending_fee` |
 | `stg_fx_trade` | FX leg | account_id, trade date, currency pair | `raw_fx_transaction`, `ref_account` |
-| `stg_fx_rate` | Date x currency, rate to JPY | business_date, currency | `raw_fx_rate`, `ref_calendar` |
+| `stg_fx_rate` | Date x currency, rate to JPY | business_date, currency | existing BigQuery FX rate table, `ref_calendar` |
 | `stg_ext_statement` | Date x account or series x item | business_date, key, item | `raw_ext_cash_statement`, `raw_admin_*` |
 | `stg_workbook_nav` | Date x level x key | business_date, level, key | `raw_workbook_nav` |
 
@@ -106,9 +108,9 @@ Reference tables:
 | `comp_futures_pnl` | Date x account x currency | Realized, unrealized | `stg_enf_pnl` |
 | `comp_option_value` | Date x account x currency | Market value, cost | `stg_enf_pnl` |
 | `comp_fut_opt_trade_cash` | Date x account x currency | Futures and option commission, option premium | `stg_enf_trade` |
-| `comp_futures_margin` | Date x account | Required margin; actual excess or deficit once the PB reports it | `stg_margin`, `stg_adjustment` |
+| `comp_futures_margin` | Date x account | Required margin; excess or deficit tied to the PB futures file | `stg_margin`, `stg_pb_futures_account`, `stg_adjustment` |
 | `comp_lending_fee` | Date x account | Stock loan fee, CFD financing, daily amounts | `stg_lending_fee` |
-| `comp_dividend` | Date x account x currency | Accrued, received, paid | `stg_enf_div_cashflow`, `stg_adjustment` |
+| `comp_dividend` | Date x account x currency | Accrued, received, paid | `stg_pb_dividend`, `stg_adjustment` |
 | `comp_fx_position` | Date x account x currency pair | JPY leg, foreign leg | `stg_fx_trade` |
 | `comp_adjustment` | Date x account x currency x ledger item | Other cost, transfers, interest, variation margin account, cash outside the PB | `stg_adjustment` |
 
@@ -157,8 +159,8 @@ Reference tables:
 | Meeting note | Proposed view | Comment |
 |---|---|---|
 | 1. Cash Pos, Ccy +/- | `comp_equity_mv`; cash balance by currency in `nav_account_ledger_daily` | Two readings exist. `compile_cashPos.py` builds cash equity positions, long and short by currency. The calculation notes mapped this item to the cash balance columns. Both are in the design; which one the note means is a question below |
-| 2. Estimated Lending | `comp_lending_fee` | No source file identified |
-| 3. Fut Position, Estimated Margin | `comp_futures_margin`, `comp_futures_pnl`, futures account in `nav_account_ledger_daily`, `chk_margin_vs_pb` | Estimate from the margin file; actual from PB misc items when known |
+| 2. Estimated Lending | `comp_lending_fee` | Source is the daily lending fee workbook |
+| 3. Fut Position, Estimated Margin | `comp_futures_margin`, `comp_futures_pnl`, futures account in `nav_account_ledger_daily`, `chk_margin_vs_pb` | Estimate from the margin file; tied to the PB futures file, as xc's script does |
 | 4. CFD FIFO versus PB; CFD and futures P&L in house | `comp_cfd_pnl`, `comp_futures_pnl` (in-house), `comp_cfd_pnl_pb`, `chk_cfd_pnl_vs_pb` | The workbook holds no FIFO calculation. Where FIFO is done is a question below |
 | 5. Cash Trade +/- | `comp_cash_trade` | Buy and sell amounts by currency |
 | 6. PWD TBC | None | Not identified in the workbook notes or the scripts |

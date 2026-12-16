@@ -114,7 +114,9 @@ Only needed if you want to redo the analysis behind `nav_map.csv` or rebuild the
 | `build_report.py --from <yyyymmdd> --run <output folder>` | builds `PB_misc_items_classification.xlsx` |
 | `check_enfusion_accrual.py`, `check_enfusion_divint.py` | compare the Enfusion dividend and interest cash flow report with the ledger |
 | `extract_ledger_divcols.py` | pulls the dividend columns from the ledger sheets |
-| `tools/sync/sync_pb_history.bat` | one-way copy of the PB report archive to `private_data/pb_history`. Lists only unless run with `COPY`. Never changes the source. |
+| `tools/sync/sync_pb_history.bat` | one-way copy of the PB report archive to `private_data/pb_history`. Copies when double-clicked; run with `LIST` to list only. Never changes the source. |
+| `tools/sync/sync_s_n.bat` | one-way copy of xc's working folder to `private_data`. Same usage. |
+| `tools/sync/sync_sn_sources.bat` | one-way copy of the other S_N sources (xc's working folder, lending fee files, administrator reports, PB account list) to `private_data`. Same usage. |
 
 ## About `out/sanitised` and `tools/desensitise`
 

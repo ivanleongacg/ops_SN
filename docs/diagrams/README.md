@@ -6,6 +6,12 @@ Files in this folder:
 |---|---|
 | `architecture.drawio` | The proposal, two pages. Open with draw.io (desktop or app.diagrams.net) |
 | `architecture.pdf` | Both pages on one PDF page, for reading without draw.io. Rendered from the `.drawio` file, so fonts and wrapping can differ slightly |
+| `architecture_1_sources_to_nav.pdf` | Page 1 only (sources to NAV), rendered the same way |
+| `architecture_2_share_class_detail.pdf` | Page 2 only (share class detail), rendered the same way |
+| `source_file_locations.txt` | Where each source file is, by diagram cell, with what is still missing |
+| `tech_stack.drawio` | Two pages on how data moves into BigQuery and what runs it. Part 1: the one-off October backfill, run by hand. Part 2: the daily pipeline, where scheduled jobs put files into Cloud Storage. Colours show what exists, what is to build and what is not decided |
+| `tech_stack_1_october_backfill.pdf`, `tech_stack_2_daily_pipeline.pdf` | One-page PDF of each part |
+| `bucket_structure.md` | Cloud Storage bucket layout: folders per source, what the load adds, and the open points with a proposed answer for each |
 
 Detail per view (grain, keys, inputs), assumptions and open questions are in
 `docs/To_Do_List/3_proposed_view_structure_notes.md`. How the workbook calculates is in
@@ -67,8 +73,8 @@ sheet.
 | S146 to S151 `Cash_~a377c3_<CCY>` | Cash equity long and short market value, date x account | `raw_enf_position`, `stg_enf_position`, `comp_equity_mv` |
 | S154 to S159 `Fut_CFD_PL_<CCY>` | Futures and CFD realized and unrealized P&L, date x account | `raw_enf_pnl`, `stg_enf_pnl`, then `comp_cfd_pnl` and `comp_futures_pnl` |
 | S153 `Fut_Pos` | Required margin, date x account | `raw_margin_result`, `stg_margin`, `comp_futures_margin` |
-| S152 `LendingFee_ALL` | Stock loan fee and CFD financing, date x account | `raw_lending_fee`, `stg_lending_fee`, `comp_lending_fee` (source not identified) |
-| S145 `USD-JPY` | FX rates, six currencies | `raw_fx_rate`, `stg_fx_rate` |
+| S152 `LendingFee_ALL` | Stock loan fee and CFD financing, date x account | `raw_lending_fee`, `stg_lending_fee`, `comp_lending_fee` (source: daily lending fee workbook) |
+| S145 `USD-JPY` | FX rates, six currencies | existing BigQuery FX rate table (read in place), `stg_fx_rate` |
 | S161 FX transactions | FX legs per account | `raw_fx_transaction`, `stg_fx_trade`, `comp_fx_position` |
 | S12 `Cash Balance` | External cash statement | `raw_ext_cash_statement`, `stg_ext_statement` |
 
@@ -150,7 +156,8 @@ Ledger columns (Master sheet) and the view that supplies them:
 |---|---|
 | `raw_pb_activity_*`, `stg_pb_activity`, `stg_pb_misc_item`, `in_pb_misc_decision`, `chk_pb_misc_pending` | PB files are not in the workbook. They replace typing the misc items by hand |
 | `comp_cfd_pnl_pb`, `chk_cfd_pnl_vs_pb`, `chk_margin_vs_pb` | In-house figures against the PB. In the workbook this is done by eye |
-| `raw_enf_div_int_cashflow`, `stg_enf_div_cashflow` | Source for dividend accruals on ex-date |
+| `raw_pb_dividend_*`, `stg_pb_dividend` | Source for dividend accruals on ex-date |
+| `raw_pb_fut_*`, `stg_pb_futures_account` | PB figure the futures margin excess or deficit is tied to |
 | `ref_account`, `ref_calendar`, `ref_ledger_item`, `ref_pb_misc_map` | Replace column positions, `WORKDAY` and typed mappings |
 | `snap_nav_daily`, `snap_share_class_daily` | Keep each day's result; the workbook keeps history as typed values |
 | `raw_workbook_nav`, `stg_workbook_nav`, `chk_nav_vs_workbook`, `chk_load_completeness` | For the parallel run against the workbook |

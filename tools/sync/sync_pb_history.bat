@@ -5,8 +5,8 @@ REM
 REM The source is only read. No /MOV, /MOVE, /MIR, /PURGE or /M is used, so nothing on N: is
 REM moved, deleted, renamed or re-flagged, and nothing already in pb_history is deleted.
 REM
-REM   sync_pb_history.bat            list only: shows what would be copied and the total size
-REM   sync_pb_history.bat COPY       performs the copy
+REM   sync_pb_history.bat            performs the copy (double-click does this)
+REM   sync_pb_history.bat LIST       list only: shows what would be copied and the total size
 REM
 REM Safe to re-run: files already copied and unchanged are skipped.
 
@@ -24,8 +24,8 @@ if not exist "%SRC%\" (
     exit /b 1
 )
 
-set "MODE=/L"
-if /I "%~1"=="COPY" set "MODE="
+set "MODE="
+if /I "%~1"=="LIST" set "MODE=/L"
 if not exist "%LOGDIR%\" mkdir "%LOGDIR%"
 
 REM /E        subfolders, including empty ones
@@ -45,7 +45,7 @@ robocopy "%SRC%" "%DST%" /E /XO /FFT /COPY:DAT /DCOPY:T /R:1 /W:5 /XJ /MT:4 ^
 set "RC=%ERRORLEVEL%"
 echo.
 if defined MODE (
-    echo LIST ONLY: nothing was copied. Run "sync_pb_history.bat COPY" to copy.
+    echo LIST ONLY: nothing was copied. Run "sync_pb_history.bat" without LIST to copy.
 ) else (
     REM robocopy exit codes 0-7 are success; 8 or more means at least one failure
     if %RC% GEQ 8 (echo Copy finished WITH ERRORS, code %RC%. See the log.) else (echo Copy complete.)

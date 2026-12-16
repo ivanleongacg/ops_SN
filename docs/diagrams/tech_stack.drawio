@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.0.0" type="device">
+  <diagram id="page_a" name="1 October backfill (now)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1010" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a_title" value="&lt;b&gt;S_N tech stack, part 1 of 2: October backfill (now).&lt;/b&gt; A one-off load of the test range, 01 to 30 Oct 2026, run by hand, to analyse the data and mirror xc's offline calculation. Proposal, 16 Dec 2026." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1710" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band0" value="1. Where the data is today" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band1" value="2. Collect (by hand, on an ops PC)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="308" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band2" value="3. Prepare (Python)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="596" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band3" value="4. Land (Cloud Storage)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="884" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band4" value="5. Calculate (BigQuery, S_N target project)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_band5" value="6. Use" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="a_sup" value="Supporting pieces" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="800" width="1710" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_s0" value="&lt;b&gt;Secret Manager&lt;/b&gt;&lt;br&gt;exists, in another GCP project&lt;br&gt;holds the Enfusion API login&lt;br&gt;read into memory by the pull script; never saved" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="34" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a_s1" value="&lt;b&gt;GitHub repository&lt;/b&gt;&lt;br&gt;exists&lt;br&gt;scripts, loaders and the SQL of every view&lt;br&gt;no data files are committed" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="458" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a_s2" value="&lt;b&gt;Who runs it&lt;/b&gt;&lt;br&gt;Ivan, by hand, from an ops PC&lt;br&gt;each step can be rerun for a date" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="882" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a_s3" value="&lt;b&gt;Access&lt;/b&gt;&lt;br&gt;&lt;i&gt;not decided&lt;/i&gt;&lt;br&gt;who can read and write the sn_ datasets and the bucket" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lg0" value="Exists today" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lg1" value="Source, where it sits now" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="252" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lg2" value="To write or set up" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="484" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lg3" value="GCP storage and BigQuery, to create" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="716" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lg4" value="Not decided" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="948" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_lgn" value="Part 2 shows the daily pipeline that replaces the hand-run steps. Tables and views in detail: architecture.drawio." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="946" width="550" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a_a1" value="&lt;b&gt;Shared drive folders&lt;/b&gt;&lt;br&gt;PB daily files (GS, MS, Nomura)&lt;br&gt;lending fee, margin result, PB futures files&lt;br&gt;administrator reports, PB account list" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="96" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_a2" value="&lt;b&gt;Enfusion&lt;/b&gt;&lt;br&gt;positions, P&amp;amp;L, trades&lt;br&gt;Report API, asked for each October date" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="216" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_a3" value="&lt;b&gt;Inputs prepared by xc&lt;/b&gt;&lt;br&gt;opening balances at 30 Sep 2026 close&lt;br&gt;interest, dividend accruals, adjustments&lt;br&gt;taken from the NAV workbook" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="336" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_a4" value="&lt;b&gt;Existing BigQuery FX rate table&lt;/b&gt;&lt;br&gt;in another GCP project&lt;br&gt;read in place by the views, no copy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="456" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_a5" value="&lt;b&gt;xc's offline results&lt;/b&gt;&lt;br&gt;daily output files per component and account&lt;br&gt;the figures the views must reproduce" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="686" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_b1" value="&lt;b&gt;Sync scripts&lt;/b&gt;&lt;br&gt;tools\sync\*.bat&lt;br&gt;copy to a working folder&lt;br&gt;never write to the shared drive" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="321" y="96" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_b2" value="&lt;b&gt;Enfusion pull&lt;/b&gt;&lt;br&gt;tools\enfusion\pull_reports.py --date&lt;br&gt;one call per report per date&lt;br&gt;22 business days" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="321" y="216" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c1" value="&lt;b&gt;PB misc classifier&lt;/b&gt;&lt;br&gt;tools\pb_filter (task 2)&lt;br&gt;splits PB rows into trading and misc items&lt;br&gt;maps misc items to ledger columns" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="609" y="96" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c2" value="&lt;b&gt;One-off upload and load&lt;/b&gt;&lt;br&gt;&lt;i&gt;to write&lt;/i&gt;&lt;br&gt;one loader per source&lt;br&gt;uploads each file as delivered&lt;br&gt;loads it with every column as text&lt;br&gt;adds file name, business date, load time" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="609" y="216" width="250" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d1" value="&lt;b&gt;Cloud Storage bucket&lt;/b&gt;&lt;br&gt;&lt;i&gt;to create, name not decided&lt;/i&gt;&lt;br&gt;one folder per source per date&lt;br&gt;same layout the daily pipeline will use,&lt;br&gt;so nothing is reloaded later" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="897" y="216" width="250" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="a_d2" value="&lt;b&gt;Ledger build&lt;/b&gt;&lt;br&gt;writes the ledger and snapshot tables&lt;br&gt;run by hand, one date at a time&lt;br&gt;&lt;i&gt;to write&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="897" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e1" value="&lt;b&gt;Tables&lt;/b&gt;&lt;br&gt;sn_raw: one table per source&lt;br&gt;sn_input: typed entries&lt;br&gt;sn_ref: accounts, calendar, mappings&lt;br&gt;&lt;i&gt;to create&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="216" width="250" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e2" value="&lt;b&gt;Views&lt;/b&gt;&lt;br&gt;sn_stg: cleaned, one shape per source type&lt;br&gt;sn_comp: one view per NAV component" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="456" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e3" value="&lt;b&gt;NAV&lt;/b&gt;&lt;br&gt;sn_nav: account ledger, master fund,&lt;br&gt;feeder and share classes&lt;br&gt;views plus daily snapshot tables" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e4" value="&lt;b&gt;Checks&lt;/b&gt;&lt;br&gt;sn_chk: against PB balances,&lt;br&gt;the NAV workbook and the administrator" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="686" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e1" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_e1" target="a_e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e2" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_e2" target="a_e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e3" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_e3" target="a_e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f1" value="&lt;b&gt;Analysis&lt;/b&gt;&lt;br&gt;how each NAV component behaves&lt;br&gt;over October, by account and PB" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1473" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_f2" value="&lt;b&gt;Match against xc&lt;/b&gt;&lt;br&gt;each view against xc's offline result&lt;br&gt;differences listed for xc to explain" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1473" y="686" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e4" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_a1" target="a_b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e5" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_a2" target="a_b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e6" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_b1" target="a_c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e7" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c1" target="a_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e8" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2115;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_b2" target="a_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e9" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.7885;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_a3" target="a_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e10" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_c2" target="a_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e11" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_d1" target="a_e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e12" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_a4" target="a_e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e13" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="a_a5" target="a_e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e14" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="a_d2" target="a_e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e15" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_e3" target="a_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_e16" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_e4" target="a_f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page_b" name="2 Daily pipeline (target)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1010" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b_title" value="&lt;b&gt;S_N tech stack, part 2 of 2: daily pipeline (target).&lt;/b&gt; Files reach Cloud Storage by scheduled jobs, with no hand-run step. Only the green boxes exist today. Proposal, 16 Dec 2026." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1710" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band0" value="1. Sources" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band1" value="2. Scheduled collectors" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="308" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band2" value="3. Land (Cloud Storage)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="596" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band3" value="4. Scheduled load (Google Cloud)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="884" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band4" value="5. Calculate (BigQuery, S_N target project)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_band5" value="6. Use" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="54" width="276" height="736" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sup" value="Supporting pieces" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="800" width="1710" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="b_s0" value="&lt;b&gt;Secret Manager&lt;/b&gt;&lt;br&gt;holds the Enfusion API login (exists)&lt;br&gt;to add: one SFTP login or key per PB&lt;br&gt;read at run time; never saved" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="34" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="b_s1" value="&lt;b&gt;GitHub repositories&lt;/b&gt;&lt;br&gt;this repository: loaders and view SQL&lt;br&gt;sg_dev_pc_jobs: the dev PC job&lt;br&gt;no data files are committed" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="458" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="b_s2" value="&lt;b&gt;Job monitoring&lt;/b&gt;&lt;br&gt;dev PC jobs: the existing job monitor&lt;br&gt;&lt;i&gt;cloud job alerts not decided&lt;/i&gt;&lt;br&gt;a missing file should raise an alert" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="882" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="b_s3" value="&lt;b&gt;Access&lt;/b&gt;&lt;br&gt;&lt;i&gt;not decided&lt;/i&gt;&lt;br&gt;service account for the cloud jobs&lt;br&gt;who can read the sn_ datasets and the bucket" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="826" width="410" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lg0" value="Exists today" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lg1" value="Source, where it sits now" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="252" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lg2" value="To write or set up" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="484" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lg3" value="GCP storage and BigQuery, to create" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="716" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lg4" value="Not decided" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="948" y="946" width="220" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_lgn" value="Each collector can be switched on separately; until it is, that source keeps arriving as in part 1." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="946" width="550" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b_a1" value="&lt;b&gt;Enfusion&lt;/b&gt;&lt;br&gt;positions, P&amp;amp;L, trades&lt;br&gt;Report API" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="96" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_a2" value="&lt;b&gt;PB SFTP: GS, MS, Nomura&lt;/b&gt;&lt;br&gt;daily activity, dividend and accrual,&lt;br&gt;margin and futures account files&lt;br&gt;&lt;i&gt;to request from each PB; file list to agree&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F8CECC;strokeColor=#B85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="33" y="216" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_a3" value="&lt;b&gt;Files that still need the shared drive&lt;/b&gt;&lt;br&gt;lending fee, margin result,&lt;br&gt;administrator reports, typed inputs&lt;br&gt;until each has a direct source" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="336" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_a4" value="&lt;b&gt;Existing BigQuery FX rate table&lt;/b&gt;&lt;br&gt;in another GCP project&lt;br&gt;read in place by the views, no copy" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="33" y="456" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_b1" value="&lt;b&gt;Enfusion pull job&lt;/b&gt;&lt;br&gt;Cloud Scheduler, once a day&lt;br&gt;reuses pull_reports.py&lt;br&gt;&lt;i&gt;to build&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="321" y="96" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_b2" value="&lt;b&gt;PB SFTP fetch job&lt;/b&gt;&lt;br&gt;Cloud Scheduler, once a day per PB&lt;br&gt;copies new files only&lt;br&gt;&lt;i&gt;to build, after SFTP is set up&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="321" y="216" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_b3" value="&lt;b&gt;Dev PC upload job&lt;/b&gt;&lt;br&gt;sg_dev_pc_jobs, Windows Task Scheduler&lt;br&gt;reads the shared drive, uploads new files&lt;br&gt;&lt;i&gt;to build&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="321" y="336" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_c1" value="&lt;b&gt;Cloud Storage bucket&lt;/b&gt;&lt;br&gt;&lt;i&gt;to create, name not decided&lt;/i&gt;&lt;br&gt;files as delivered&lt;br&gt;one folder per source per date&lt;br&gt;the permanent copy of every input&lt;br&gt;already holds October from part 1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="609" y="96" width="250" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d1" value="&lt;b&gt;Load job&lt;/b&gt;&lt;br&gt;Cloud Scheduler, after the collectors&lt;br&gt;loads new files into sn_raw&lt;br&gt;runs the PB misc classifier&lt;br&gt;checks that every expected file arrived&lt;br&gt;&lt;i&gt;to build; runtime not decided&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="897" y="96" width="250" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="b_d2" value="&lt;b&gt;Ledger job&lt;/b&gt;&lt;br&gt;Cloud Scheduler, after the load job&lt;br&gt;writes the ledger and snapshot tables&lt;br&gt;&lt;i&gt;to build&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="897" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e1" value="&lt;b&gt;Tables&lt;/b&gt;&lt;br&gt;sn_raw: one table per source&lt;br&gt;sn_input: typed entries&lt;br&gt;sn_ref: accounts, calendar, mappings&lt;br&gt;&lt;i&gt;to create&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="216" width="250" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e2" value="&lt;b&gt;Views&lt;/b&gt;&lt;br&gt;sn_stg: cleaned, one shape per source type&lt;br&gt;sn_comp: one view per NAV component" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="456" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e3" value="&lt;b&gt;NAV&lt;/b&gt;&lt;br&gt;sn_nav: account ledger, master fund,&lt;br&gt;feeder and share classes&lt;br&gt;views plus daily snapshot tables" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e4" value="&lt;b&gt;Checks&lt;/b&gt;&lt;br&gt;sn_chk: against PB balances,&lt;br&gt;the NAV workbook and the administrator" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="686" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e1" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_e1" target="b_e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e2" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_e2" target="b_e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e3" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_e3" target="b_e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_f1" value="&lt;b&gt;Daily NAV figures&lt;/b&gt;&lt;br&gt;per account, master fund, share class&lt;br&gt;read by ops in BigQuery&lt;br&gt;&lt;i&gt;reporting tool not decided&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1473" y="576" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_f2" value="&lt;b&gt;Exceptions to review&lt;/b&gt;&lt;br&gt;differences above tolerance&lt;br&gt;PB misc items waiting for review&lt;br&gt;files that did not arrive" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1473" y="686" width="250" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e4" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_a1" target="b_b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e5" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_a2" target="b_b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e6" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_a3" target="b_b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e7" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.1341;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_b1" target="b_c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e8" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_b2" target="b_c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e9" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.8659;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_b3" target="b_c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e10" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_c1" target="b_d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e11" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.6000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.3692;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_d1" target="b_e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e12" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_a4" target="b_e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e13" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="b_d2" target="b_e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e14" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="b_d1" target="b_d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e15" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_e3" target="b_f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b_e16" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_e4" target="b_f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
