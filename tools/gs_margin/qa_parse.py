@@ -1,0 +1,25 @@
+"""Quality checks on the parsed GS statement tables. Prints counts and flags only, no amounts."""
+import sys, pandas as pd
+d = sys.argv[1]
+g = pd.read_csv(f"{d}/gs_parse_log.csv"); s = pd.read_csv(f"{d}/gs_summary.csv")
+b = pd.read_csv(f"{d}/gs_blocks.csv"); l = pd.read_csv(f"{d}/gs_lots.csv")
+print("files with error:", int(g.get("error", pd.Series(dtype=object)).notna().sum()))
+print("files without statement date:", int(g.statement_date.isna().sum()))
+print("statement dates:", g.statement_date.min(), "to", g.statement_date.max(), "| distinct", g.statement_date.nunique())
+dup = g.groupby("statement_date").size(); print("dates with >1 file:", int((dup > 1).sum()))
+print("accounts per file: min", g.accounts.min(), "max", g.accounts.max(), "| distinct accounts overall", s.account.nunique())
+print("blocks:", len(b), "| lot sum != Average qty:", int(g.blocks_qty_mismatch.sum()), "| lots side unknown:", int(g.lots_side_unknown.sum()))
+print("summary rows:", int(g.summary_rows.sum()), "| width mismatch:", int(g.summary_width_mismatch.sum()))
+print("\nwidth mismatch by item:"); print(s[~s.width_ok].groupby("item").size().sort_values(ascending=False).head(10).to_string())
+print("\nsummary columns:", sorted(s.column.unique()))
+print("\nsummary items (rows):"); print(s.groupby("item").size().sort_values(ascending=False).head(30).to_string())
+im = s[s.item == "Initial Margin Requirement"]
+fa = s[["file", "account"]].drop_duplicates()
+print("\nfile-accounts:", len(fa), "| with IM row:", len(im[["file", "account"]].drop_duplicates()))
+print("\nblocks by section:"); print(b.groupby("section").size().to_string())
+print("\nblocks with no contract:", int(b.contract.isna().sum()), "| no ccy:", int(b.ccy.isna().sum()))
+print("\nlots side split:"); print(l.groupby(["section", "side"], dropna=False).size().to_string())
+op = b[b.section == "open_positions"].copy()
+op["root"] = op.contract.str.replace(r"^[A-Z]{3} \d{2} ", "", regex=True)
+print("\nopen-position products (block count, ccy):")
+print(op.groupby(["root", "ccy"], dropna=False).size().sort_values(ascending=False).to_string())
