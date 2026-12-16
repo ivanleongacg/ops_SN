@@ -31,6 +31,9 @@ DASH = r"(20\d{2})-(\d{2})-(\d{2})"
 SOURCES = {
     "margin_result": dict(folder="input/MarginResult", glob="MarginResult_*.csv", date=D8, header=2, sheet=None,
                           source="ops/margin_result", table="raw_margin_result"),
+    # FX rates to JPY, copied from the existing bucket gs://fx_rate_for_jpy (one small file per day)
+    "fx_rate": dict(folder="fx_bucket", glob="fx_*.csv", date=D8, header=0, sheet=None,
+                    source="fx/rate_jpy", table="raw_fx_rate"),
     "nomura_futures_summary": dict(folder="position_futures/nomura", glob="*.CSV", date=DASH, header=0, sheet=None,
                                    source="pb/nomura/futures_summary", table="raw_pb_fut_summary_nomura"),
     "gs_futures_journal": dict(folder="position_futures", glob="Journal Entry Default View_*.csv", date=D8, header=0,

@@ -8,55 +8,55 @@
         <mxCell id="a_title" value="&lt;b&gt;S_N: BigQuery view structure. Page 1 of 2: sources to NAV.&lt;/b&gt; Build status as at 16 Dec 2026 for the test range 01 to 30 Oct 2026. Thick green outline = in the bucket, loaded or built. Thick amber = partly. No thick outline = pending." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=14;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=10;strokeColor=none;" vertex="1" parent="1">
           <mxGeometry x="20" y="10" width="2770" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_src" value="1. Source files (grain, frequency)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_src" value="1. Source files (grain, frequency). Kept as delivered in gs://sn-data/landing/&amp;lt;folder&amp;gt;/dt=&amp;lt;date&amp;gt;/ ; the folder is shown in green on each box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="60" width="2560" height="135" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_raw" value="2. Raw landing tables, dataset sn_raw (append-only; every row carries file name, business date, load time)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F8FE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_raw" value="2. Raw landing tables in project-acg-trade-recon-data.sn_raw (every row carries file name, business date, load time). Loaders: tools/load/" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F8FE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="205" width="2560" height="150" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_stg" value="3. Staging views, dataset sn_stg (typed, latest file per date, explicit account_id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F9F2;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_stg" value="3. Staging views in project-acg-trade-recon-data.sn_stg (typed, latest file per date, explicit account_id). SQL: sql/sn_stg/&amp;lt;view name&amp;gt;.sql" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3F9F2;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="365" width="2560" height="145" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_comp" value="4. Component views, dataset sn_comp (one view per NAV component; 'Component n' = item n of the meeting notes)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_comp" value="4. Component views in project-acg-trade-recon-data.sn_comp (one per NAV component; 'Component n' = item n of the meeting notes). SQL: sql/sn_comp/&amp;lt;view name&amp;gt;.sql" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="520" width="2560" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_nav" value="5. Ledger and fund views, dataset sn_nav" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7EE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_nav" value="5. Ledger and fund views in project-acg-trade-recon-data.sn_nav. SQL: sql/sn_nav/&amp;lt;view name&amp;gt;.sql" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7EE;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="690" width="2560" height="480" as="geometry" />
         </mxCell>
-        <mxCell id="a_b_chk" value="6. Check views, dataset sn_chk (none feeds NAV; each box names what it reads)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9F1F6;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+        <mxCell id="a_b_chk" value="6. Check views in project-acg-trade-recon-data.sn_chk (none feeds NAV; each box names what it reads). SQL: sql/sn_chk/&amp;lt;view name&amp;gt;.sql" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9F1F6;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="230" y="1200" width="2560" height="165" as="geometry" />
         </mxCell>
         <mxCell id="a_b_lane" value="Manual input, reference&lt;br&gt;sn_input, sn_ref" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F2F9;strokeColor=#BBBBBB;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="20" y="205" width="200" height="965" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pb" value="&lt;b&gt;PB daily activity files&lt;/b&gt;&lt;br&gt;GS, MS, Nomura&lt;br&gt;1 file per account per day&lt;br&gt;through the task 2 classifier&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 01 Oct to 03 Nov 2026&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_pb" value="&lt;b&gt;PB daily activity files&lt;/b&gt;&lt;br&gt;GS, MS, Nomura&lt;br&gt;1 file per account per day&lt;br&gt;through the task 2 classifier&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;pb/&amp;lt;pb&amp;gt;/activity&lt;br&gt;01 Oct to 03 Nov 2026&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="580" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_div" value="&lt;b&gt;PB dividend and accrual reports&lt;/b&gt;&lt;br&gt;GS, MS, Nomura; one format per PB&lt;br&gt;1 row per dividend event&lt;br&gt;frequency to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_div" value="&lt;b&gt;PB dividend and accrual reports&lt;/b&gt;&lt;br&gt;GS, MS, Nomura; one format per PB&lt;br&gt;1 row per dividend event&lt;br&gt;frequency to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;pb/&amp;lt;pb&amp;gt;/dividend*&lt;br&gt;1 snapshot, 29 Oct 2026&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="750" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pos" value="&lt;b&gt;Enfusion EOD_Daily_Pos&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_pos" value="&lt;b&gt;Enfusion EOD_Daily_Pos&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;enfusion/positions&lt;br&gt;22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pnl" value="&lt;b&gt;Enfusion EOD_Daily_PnL&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_pnl" value="&lt;b&gt;Enfusion EOD_Daily_PnL&lt;/b&gt;&lt;br&gt;1 row per position&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;enfusion/pnl&lt;br&gt;22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1090" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_trd" value="&lt;b&gt;Enfusion EOD_Trades_Ops&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_trd" value="&lt;b&gt;Enfusion EOD_Trades_Ops&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;daily&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;enfusion/trades&lt;br&gt;22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1260" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_mrg" value="&lt;b&gt;MarginResult file&lt;/b&gt;&lt;br&gt;1 row per account and PB&lt;br&gt;daily&lt;br&gt;source system to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;IN BUCKET: 21 days, no 12 Oct&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_mrg" value="&lt;b&gt;MarginResult file&lt;/b&gt;&lt;br&gt;1 row per account and PB&lt;br&gt;daily&lt;br&gt;source system to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;ops/margin_result&lt;br&gt;21 days, no 12 Oct&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1430" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_lend" value="&lt;b&gt;Lending fee file&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;1 workbook per day&lt;br&gt;system or typed: to confirm&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;IN BUCKET: 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_lend" value="&lt;b&gt;Lending fee file&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;1 workbook per day&lt;br&gt;system or typed: to confirm&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;ops/lending_fee&lt;br&gt;22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1600" y="88" width="156" height="98" as="geometry" />
         </mxCell>
         <mxCell id="a_s_fxt" value="&lt;b&gt;FX transaction report&lt;/b&gt;&lt;br&gt;1 row per transaction leg&lt;br&gt;frequency to confirm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
           <mxGeometry x="1770" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_fxr" value="&lt;b&gt;Existing BigQuery FX table&lt;/b&gt;&lt;br&gt;FX rates to JPY&lt;br&gt;1 row per currency per day&lt;br&gt;already loaded for other projects" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
+        <mxCell id="a_s_fxr" value="&lt;b&gt;FX rate files&lt;/b&gt;&lt;br&gt;FX rates to JPY&lt;br&gt;1 file per day, 1 row per currency&lt;br&gt;copied from the existing bucket fx_rate_for_jpy&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;fx/rate_jpy&lt;br&gt;30 Sep to 30 Oct 2026&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1940" y="88" width="156" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="a_s_pbf" value="&lt;b&gt;PB futures account files&lt;/b&gt;&lt;br&gt;GS journal entries&lt;br&gt;Nomura daily account summary&lt;br&gt;MS: to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;IN BUCKET: GS 3 files, Nomura 22 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_s_pbf" value="&lt;b&gt;PB futures account files&lt;/b&gt;&lt;br&gt;GS journal entries&lt;br&gt;Nomura daily account summary&lt;br&gt;MS: to confirm&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;pb/gs/futures_journal (3 files)&lt;br&gt;pb/nomura/futures_summary (22 days)&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="2110" y="88" width="156" height="98" as="geometry" />
         </mxCell>
         <mxCell id="a_s_ext" value="&lt;b&gt;PB cash statement and administrator reports&lt;/b&gt;&lt;br&gt;per account, currency or series&lt;br&gt;administrator: month-end" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="1">
@@ -83,7 +83,7 @@
         <mxCell id="a_e1" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_pb" target="a_r_pb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_div" value="&lt;b&gt;raw_pb_dividend_gs&lt;br&gt;raw_pb_dividend_ms&lt;br&gt;raw_pb_dividend_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_div" value="&lt;b&gt;raw_pb_dividend_gs&lt;br&gt;raw_pb_dividend_ms&lt;br&gt;raw_pb_dividend_nomura&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;LOADED: 49,550 rows, 5 report layouts&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="750" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e2" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_div" target="a_r_div">
@@ -125,7 +125,7 @@
         <mxCell id="a_e8" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_fxt" target="a_r_fxt">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_r_fxr" value="&lt;b&gt;existing FX rate table&lt;/b&gt;&lt;br&gt;read in place, no copy in sn_raw" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+        <mxCell id="a_r_fxr" value="&lt;b&gt;raw_fx_rate&lt;/b&gt;&lt;br&gt;1 row per currency per day&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;LOADED: 230 rows&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1940" y="233" width="156" height="112" as="geometry" />
         </mxCell>
         <mxCell id="a_e9" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_s_fxr" target="a_r_fxr">
@@ -164,7 +164,7 @@
         <mxCell id="a_g_misc" value="&lt;b&gt;stg_pb_misc_item&lt;/b&gt;&lt;br&gt;1 row per misc row or daily net&lt;br&gt;ledger item, NAV date = PB date + lag, confidence" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
           <mxGeometry x="410" y="393" width="156" height="105" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_pb" value="&lt;b&gt;stg_pb_activity&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;3 PBs in common columns" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_pb" value="&lt;b&gt;stg_pb_activity&lt;/b&gt;&lt;br&gt;1 row per PB file row&lt;br&gt;3 PBs in common columns&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;BUILT: first version, some MS and GS rows not yet typed&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="580" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e13" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pb" target="a_g_pb">
@@ -176,31 +176,31 @@
         <mxCell id="a_e14" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_div" target="a_g_div">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_pos" value="&lt;b&gt;stg_enf_position&lt;/b&gt;&lt;br&gt;date x account x instrument&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: sql/sn_stg/stg_enf_position.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_g_pos" value="&lt;b&gt;stg_enf_position&lt;/b&gt;&lt;br&gt;date x account x instrument&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e15" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pos" target="a_g_pos">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_pnl" value="&lt;b&gt;stg_enf_pnl&lt;/b&gt;&lt;br&gt;date x account x instrument&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: sql/sn_stg/stg_enf_pnl.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_g_pnl" value="&lt;b&gt;stg_enf_pnl&lt;/b&gt;&lt;br&gt;date x account x instrument&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1090" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e16" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_pnl" target="a_g_pnl">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_trd" value="&lt;b&gt;stg_enf_trade&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;latest version only&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: sql/sn_stg/stg_enf_trade.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_g_trd" value="&lt;b&gt;stg_enf_trade&lt;/b&gt;&lt;br&gt;1 row per trade&lt;br&gt;latest version only&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1260" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e17" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_trd" target="a_g_trd">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_mrg" value="&lt;b&gt;stg_margin&lt;/b&gt;&lt;br&gt;date x account" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_mrg" value="&lt;b&gt;stg_margin&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1430" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e18" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_mrg" target="a_g_mrg">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_lend" value="&lt;b&gt;stg_lending_fee&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_lend" value="&lt;b&gt;stg_lending_fee&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1600" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e19" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_lend" target="a_g_lend">
@@ -212,7 +212,7 @@
         <mxCell id="a_e20" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxt" target="a_g_fxt">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a_g_fxr" value="&lt;b&gt;stg_fx_rate&lt;/b&gt;&lt;br&gt;date x currency&lt;br&gt;rate to JPY&lt;br&gt;&lt;i&gt;read by every conversion; arrows omitted&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+        <mxCell id="a_g_fxr" value="&lt;b&gt;stg_fx_rate&lt;/b&gt;&lt;br&gt;date x currency&lt;br&gt;rate to JPY&lt;br&gt;&lt;i&gt;read by every conversion; arrows omitted&lt;/i&gt;&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: USD matches workbook on 20 of 23 days&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#D5E8D4;strokeColor=#82B366;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1940" y="393" width="156" height="105" as="geometry" />
         </mxCell>
         <mxCell id="a_e21" value="" style="endArrow=block;endFill=1;html=1;rounded=0;strokeColor=#555555;fontSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_r_fxr" target="a_g_fxr">
@@ -257,19 +257,19 @@
         <mxCell id="a_c_cfdpb" value="&lt;b&gt;comp_cfd_pnl_pb&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, PB side&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;check only" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;dashed=1;" vertex="1" parent="1">
           <mxGeometry x="580" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_mv" value="&lt;b&gt;comp_equity_mv&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 1 (to confirm)&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;long and short market value&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 1,689 of 1,689&lt;br&gt;sql/sn_comp/comp_equity_mv.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_c_mv" value="&lt;b&gt;comp_equity_mv&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 1 (to confirm)&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;long and short market value&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 1,689 of 1,689&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="750" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_cfd" value="&lt;b&gt;comp_cfd_pnl&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, in-house&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;realized, unrealized&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 2,178 of 2,178&lt;br&gt;sql/sn_comp/comp_cfd_pnl.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_c_cfd" value="&lt;b&gt;comp_cfd_pnl&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, in-house&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;realized, unrealized&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 2,178 of 2,178&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="920" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_fut" value="&lt;b&gt;comp_futures_pnl&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, in-house&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;realized, unrealized&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;BUILT: 1,164 of 1,188 account totals match xc&lt;br&gt;sql/sn_comp/comp_futures_pnl.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_c_fut" value="&lt;b&gt;comp_futures_pnl&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 4, in-house&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;realized, unrealized&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;BUILT: 1,164 of 1,188 account totals match xc&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1090" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_opt" value="&lt;b&gt;comp_option_value&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;market value, cost" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+        <mxCell id="a_c_opt" value="&lt;b&gt;comp_option_value&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;market value, cost&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: 110 of 110 account totals match xc on value and cost&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1260" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_trd" value="&lt;b&gt;comp_cash_trade&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 5&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;buy and sell amount, equities&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 1,328 of 1,328&lt;br&gt;sql/sn_comp/comp_cash_trade.sql&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
+        <mxCell id="a_c_trd" value="&lt;b&gt;comp_cash_trade&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 5&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;buy and sell amount, equities&lt;br&gt;&lt;font color=&quot;#1B7F3B&quot;&gt;&lt;b&gt;BUILT: matches xc, 1,328 of 1,328&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#1B7F3B;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1430" y="548" width="156" height="120" as="geometry" />
         </mxCell>
         <mxCell id="a_c_foc" value="&lt;b&gt;comp_fut_opt_trade_cash&lt;/b&gt;&lt;br&gt;date x account x currency&lt;br&gt;futures and option commission, option premium" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
@@ -278,7 +278,7 @@
         <mxCell id="a_c_mrg" value="&lt;b&gt;comp_futures_margin&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 3&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;required margin; excess or deficit tied to the PB futures file" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
           <mxGeometry x="1770" y="548" width="156" height="120" as="geometry" />
         </mxCell>
-        <mxCell id="a_c_lend" value="&lt;b&gt;comp_lending_fee&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 2&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+        <mxCell id="a_c_lend" value="&lt;b&gt;comp_lending_fee&lt;/b&gt;&lt;br&gt;&lt;b&gt;Component 2&lt;/b&gt;&lt;br&gt;date x account&lt;br&gt;stock loan fee, CFD financing&lt;br&gt;&lt;font color=&quot;#C77700&quot;&gt;&lt;b&gt;BUILT: about 85% of workbook lending figures match&lt;/b&gt;&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;strokeColor=#C77700;strokeWidth=3;" vertex="1" parent="1">
           <mxGeometry x="1940" y="548" width="156" height="120" as="geometry" />
         </mxCell>
         <mxCell id="a_c_fx" value="&lt;b&gt;comp_fx_position&lt;/b&gt;&lt;br&gt;date x account x currency pair&lt;br&gt;JPY leg, foreign leg" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
@@ -553,7 +553,7 @@
         <mxCell id="a_note2" value="&lt;b&gt;Assumed for this version&lt;/b&gt;&lt;br&gt;NAV is calculated forward from a cut-over date using in_opening_balance. One run per day after the end-of-day files. Grain, keys and inputs of each view, assumptions and open questions are in docs/To_Do_List/3_proposed_view_structure_notes.md." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="1873" y="1385" width="917" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="a_status" value="&lt;b&gt;Also loaded on 16 Dec 2026, not drawn above.&lt;/b&gt; sn_raw.raw_enf_custodian_account (Enfusion custodian account list, candidate source for ref_account). sn_input.in_xc_*: eight inputs xc prepared (opening balances, dividends, interest, lending, FX, futures opening balances and adjustments). sn_chk.expected_xc_*: xc's offline results for October (cash positions, cash trades, CFD, futures and option P&amp;amp;L, futures and equity ledgers), and one check view per built component (sql/sn_chk/chk_&amp;lt;component&amp;gt;_vs_xc.sql). The SQL file path is shown on each built view; paths are relative to the repository. &lt;b&gt;Pending sources:&lt;/b&gt; PB dividend reports, FX transactions, administrator reports, NAV workbook results, MS futures margin." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;strokeColor=#1B7F3B;" vertex="1" parent="1">
+        <mxCell id="a_status" value="&lt;b&gt;Also loaded on 16 Dec 2026, not drawn above.&lt;/b&gt; sn_raw.raw_enf_custodian_account (Enfusion custodian account list, candidate source for ref_account). sn_input.in_xc_*: eight inputs xc prepared (opening balances, dividends, interest, lending, FX, futures opening balances and adjustments). sn_chk.expected_xc_*: xc's offline results for October (cash positions, cash trades, CFD, futures and option P&amp;amp;L, futures and equity ledgers), and one check view per built component (sql/sn_chk/chk_&amp;lt;component&amp;gt;_vs_xc.sql). File paths in the row headers are relative to the repository. &lt;b&gt;Pending sources:&lt;/b&gt; PB dividend reports, FX transactions, administrator reports, NAV workbook results, MS futures margin." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFFFF;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=8;verticalAlign=top;strokeColor=#1B7F3B;" vertex="1" parent="1">
           <mxGeometry x="20" y="1475" width="2770" height="56" as="geometry" />
         </mxCell>
       </root>
